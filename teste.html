@@ -3,6 +3,8 @@
 <br>
 <br>
 <br>
+<br>
+<br>
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -3213,7 +3215,7 @@ tbody tr:hover td{
     </div>
 
     <div class="total-mensal-subtitulo">
-        DY previsto + Renda Fixa
+        FIIs + Ações + Renda Fixa
     </div>
 
 </div>
@@ -4873,10 +4875,16 @@ function atualizarResumo(){
     }
 
 
-    /* TOTAL MENSAL */
+    /* TOTAL MENSAL PREVISTO
+       Soma os rendimentos estimados das três classes:
+       - FIIs: previsãoDy
+       - Ações: previsaoDividendosAcoes
+       - Renda fixa: previsaoRendaFixa
+    */
 
     const totalMensalPrevisto =
         previsaoDy +
+        previsaoDividendosAcoes +
         previsaoRendaFixa;
 
 
