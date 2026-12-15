@@ -3,8 +3,6 @@
 <br>
 <br>
 <br>
-<br>
-<br>
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -282,6 +280,21 @@ body{
     font-size:8px;
     font-weight:700;
     white-space:nowrap;
+}
+
+.summary-card:has(#previsaoDividendosAcoes){
+    min-height:82px;
+}
+
+.acoes-rendimento-mensal{
+    font-size:9px;
+    line-height:1.35;
+    white-space:normal;
+}
+
+.acoes-rendimento-mensal strong{
+    color:#35d49a;
+    font-size:10px;
 }
 
 
@@ -773,6 +786,44 @@ tbody tr:hover td{
 .renda-fixa-prev-row strong{
     color:#ffffff !important;
     font-weight:900;
+}
+
+
+/* Linhas de rendimento mensal por classe de ativo */
+.acoes-prev-row td{
+    background:linear-gradient(90deg,#0e6fbe,#1685e5) !important;
+    color:#fff !important;
+    border-top:1px solid rgba(255,255,255,.10);
+    border-bottom:none;
+}
+
+.fiis-prev-row td{
+    background:linear-gradient(90deg,#df6100,#ff7a00) !important;
+    color:#fff !important;
+    border-top:1px solid rgba(255,255,255,.10);
+    border-bottom:none;
+}
+
+.acoes-prev-row .table-total-label,
+.acoes-prev-row strong,
+.fiis-prev-row .table-total-label,
+.fiis-prev-row strong{
+    color:#fff !important;
+    font-weight:900;
+}
+
+@media(max-width:600px){
+    .acoes-prev-row td,
+    .fiis-prev-row td{
+        height:25px;
+        padding:0 4px;
+    }
+    .acoes-prev-row .table-total-label,
+    .acoes-prev-row strong,
+    .fiis-prev-row .table-total-label,
+    .fiis-prev-row strong{
+        font-size:6.5px;
+    }
 }
 
 .renda-fixa-card .col-pm,
@@ -2671,6 +2722,10 @@ tbody tr:hover td{
                 R$ 0,00
             </div>
 
+            <div class="summary-sub acoes-rendimento-mensal">
+                Total a receber mensal: <strong id="previsaoDividendosAcoes">R$ 0,00</strong>
+            </div>
+
         </div>
 
     </div>
@@ -2884,6 +2939,26 @@ tbody tr:hover td{
 
                     </tr>
 
+                    <tr class="fiis-prev-row">
+
+                        <td colspan="7">
+
+                            <div class="table-total-content">
+
+                                <span class="table-total-label">
+                                    Total a receber mensal
+                                </span>
+
+                                <strong id="previsaoDividendosFiisTabela">
+                                    R$ 0,00
+                                </strong>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
                 </tfoot>
 
             </table>
@@ -2960,6 +3035,26 @@ tbody tr:hover td{
                                 </span>
 
                                 <strong id="totalTabelaAcoes">
+                                    R$ 0,00
+                                </strong>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    <tr class="acoes-prev-row">
+
+                        <td colspan="6">
+
+                            <div class="table-total-content">
+
+                                <span class="table-total-label">
+                                    Total a receber mensal
+                                </span>
+
+                                <strong id="previsaoDividendosAcoesTabela">
                                     R$ 0,00
                                 </strong>
 
@@ -3647,6 +3742,9 @@ function converterLinhaSupabase(row){
 
         dy:
             Number(row.dy) || 0,
+
+        dividendYield:
+            Number(row.dividend_yield) || 0,
 
         /* ÚLTIMO DY EM R$ POR COTA */
 
@@ -4413,10 +4511,34 @@ function atualizarResumo(){
         moeda(totalAcoes);
 
 
+    /* PREVISÃO MENSAL DE DIVIDENDOS DAS AÇÕES
+       dividend_yield deve estar cadastrado como percentual anual (ex.: 10 para 10%). */
+    const previsaoDividendosAcoes = acoes.reduce((soma, ativo) => {
+        const dyAnual = Number(ativo.dividendYield) || 0;
+        return soma + (valorAtivo(ativo) * dyAnual / 100 / 12);
+    }, 0);
+
+    const previsaoDividendosAcoesElemento = document.getElementById('previsaoDividendosAcoes');
+    if (previsaoDividendosAcoesElemento) {
+        previsaoDividendosAcoesElemento.textContent = moeda(previsaoDividendosAcoes);
+    }
+
+    const previsaoDividendosAcoesTabela = document.getElementById('previsaoDividendosAcoesTabela');
+    if (previsaoDividendosAcoesTabela) {
+        previsaoDividendosAcoesTabela.textContent = moeda(previsaoDividendosAcoes);
+    }
+
+
     document
         .getElementById('totalFiis')
         .textContent =
         moeda(totalFiis);
+
+
+    const previsaoDividendosFiisTabela = document.getElementById('previsaoDividendosFiisTabela');
+    if (previsaoDividendosFiisTabela) {
+        previsaoDividendosFiisTabela.textContent = moeda(previsaoDy);
+    }
 
 
     document
