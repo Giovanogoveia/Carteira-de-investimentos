@@ -1108,6 +1108,42 @@ tbody tr:hover td{
     color:#fff;
 }
 
+/* TICKERS DOS ATIVOS POR SEGMENTO */
+.sector-assets{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:3px;
+    margin-top:7px;
+    padding-top:6px;
+    border-top:1px solid rgba(56,83,100,.45);
+    position:relative;
+    z-index:2;
+}
+
+.sector-ticker{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:3px 5px;
+    border-radius:5px;
+    background:rgba(22,133,229,.12);
+    border:1px solid rgba(61,165,255,.28);
+    color:#8dccff;
+    font-size:8px;
+    line-height:1.1;
+    font-weight:800;
+    white-space:nowrap;
+    max-width:100%;
+}
+
+.sector-empty{
+    color:#71899a;
+    font-size:8px;
+    font-weight:600;
+}
+
 
 /* =========================================================
    INFORMAÇÕES
@@ -1855,10 +1891,22 @@ tbody tr:hover td{
         color:#fff;
     }
 
-    .sector:nth-child(n+7){
-        display:none;
+    .sector-assets{
+        gap:2px;
+        margin-top:4px;
+        padding-top:4px;
     }
 
+    .sector-ticker{
+        padding:2px 3px;
+        border-radius:3px;
+        font-size:5.5px;
+        letter-spacing:-.1px;
+    }
+
+    .sector-empty{
+        font-size:5px;
+    }
 
     /* INFORMAÇÕES */
 
@@ -2165,6 +2213,22 @@ tbody tr:hover td{
 
     .sector-value{
         font-size:7px;
+    }
+
+    .sector-assets{
+        gap:1px;
+        margin-top:3px;
+        padding-top:3px;
+    }
+
+    .sector-ticker{
+        padding:2px 2px;
+        font-size:4.7px;
+        border-radius:2px;
+    }
+
+    .sector-empty{
+        font-size:4.5px;
     }
 
 }
@@ -3388,6 +3452,17 @@ function criarIconeAtivo(
 
     return img;
 
+}
+
+
+function escaparHTML(valor){
+    return String(valor ?? '').replace(/[&<>"']/g, caractere => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#39;'
+    })[caractere]);
 }
 
 
@@ -4842,127 +4917,112 @@ function renderizarTopPosicoes(){
 function renderizarSetores(){
 
     const container =
-        document.getElementById(
-            'setores'
-        );
-
+        document.getElementById('setores');
 
     container.innerHTML = '';
 
-
     const segmentos = {};
 
+    carteira.forEach(ativo => {
 
-    carteira.forEach(
-        ativo => {
+        const segmento =
+            ativo.segmento || 'Outros';
 
-            const segmento =
-                ativo.segmento ||
-                'Outros';
-
-
-            segmentos[segmento] =
-                (
-                    segmentos[segmento] ||
-                    0
-                ) +
-                valorAtivo(ativo);
-
+        if(!segmentos[segmento]){
+            segmentos[segmento] = {
+                valor:0,
+                ativos:[]
+            };
         }
-    );
 
+        segmentos[segmento].valor +=
+            valorAtivo(ativo);
+
+        if(ativo.codigo){
+            segmentos[segmento].ativos.push(
+                String(ativo.codigo).trim()
+            );
+        }
+
+    });
 
     const total =
-        Object.values(
-            segmentos
-        )
+        Object.values(segmentos)
         .reduce(
-            (a,b) =>
-                a + b,
+            (soma,item) => soma + item.valor,
             0
         );
 
-
     const lista =
-        Object.entries(
-            segmentos
-        )
+        Object.entries(segmentos)
         .sort(
-            (a,b) =>
-                b[1] - a[1]
+            (a,b) => b[1].valor - a[1].valor
         );
 
-
     document
-        .getElementById(
-            'totalSegmentos'
-        )
-        .textContent =
-        `${lista.length} segmentos`;
+        .getElementById('totalSegmentos')
+        .textContent = `${lista.length} segmentos`;
 
+    lista.forEach(([segmento,dados]) => {
 
-    lista.forEach(
-        ([segmento,valor]) => {
+        const p =
+            total > 0
+                ? dados.valor / total * 100
+                : 0;
 
-            const p =
-                total > 0
-                    ? valor /
-                      total *
-                      100
-                    : 0;
+        // Exibe cada ticker uma única vez dentro do respectivo segmento.
+        const tickers = [
+            ...new Set(
+                dados.ativos.filter(Boolean)
+            )
+        ].sort((a,b) => a.localeCompare(b,'pt-BR'));
 
+        const div =
+            document.createElement('div');
 
-            const div =
-                document.createElement(
-                    'div'
-                );
+        div.className = 'sector';
 
+        div.innerHTML = `
 
-            div.className =
-                'sector';
+            <div class="sector-top">
 
+                <div class="sector-icon">
+                    ${iconeSegmento(segmento)}
+                </div>
 
-            div.innerHTML = `
+                <div class="sector-info">
 
-                <div class="sector-top">
-
-                    <div class="sector-icon">
-
-                        ${iconeSegmento(
-                            segmento
-                        )}
-
+                    <div
+                        class="sector-name"
+                        title="${escaparHTML(segmento)}">
+                        ${escaparHTML(segmento)}
                     </div>
 
-                    <div class="sector-info">
-
-                        <div
-                            class="sector-name"
-                            title="${segmento}">
-
-                            ${segmento}
-
-                        </div>
-
-                        <div class="sector-value">
-
-                            ${percentual(p)}
-
-                        </div>
-
+                    <div class="sector-value">
+                        ${percentual(p)}
                     </div>
 
                 </div>
 
-            `;
+            </div>
 
+            <div class="sector-assets" aria-label="Ativos do segmento ${escaparHTML(segmento)}">
 
-            container.appendChild(
-                div
-            );
+                ${
+                    tickers.length
+                        ? tickers.map(codigo =>
+                            `<span class="sector-ticker">${escaparHTML(codigo)}</span>`
+                          ).join('')
+                        : '<span class="sector-empty">Sem ticker cadastrado</span>'
+                }
 
-        }
-    );
+            </div>
+
+        `;
+
+        container.appendChild(div);
+
+    });
 
 }
 
@@ -5095,4 +5155,3 @@ if(
 </body>
 
 </html>
-
