@@ -1,3 +1,5 @@
+
+<br>
 <br>
 <br>
 <br>
@@ -2936,6 +2938,119 @@ tbody tr:hover td{
     }
 }
 
+
+
+/* =========================================================
+   PADRONIZAÇÃO FINAL DOS SEIS CARDS DO RESUMO
+   Ícones alinhados e tipografia uniforme em todas as classes.
+========================================================= */
+.summary-card{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    text-align:center !important;
+    gap:6px !important;
+}
+.summary-icon{
+    flex:0 0 36px !important;
+    width:36px !important;
+    min-width:36px !important;
+    height:36px !important;
+    margin:0 auto !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+}
+.summary-icon svg{
+    width:21px !important;
+    height:21px !important;
+}
+.summary-content{
+    width:100% !important;
+    min-width:0 !important;
+    flex:0 1 auto !important;
+    text-align:center !important;
+}
+.summary-label{
+    width:100% !important;
+    min-height:2.2em !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    font-size:10px !important;
+    line-height:1.1 !important;
+    font-weight:800 !important;
+    white-space:normal !important;
+    overflow:hidden !important;
+    text-overflow:clip !important;
+}
+.summary-value,
+#totalAcoes,
+#totalFiis,
+#totalRendaFixa{
+    display:block !important;
+    width:100% !important;
+    margin-top:2px !important;
+    font-size:clamp(11px,1.15vw,17px) !important;
+    line-height:1.15 !important;
+    font-weight:900 !important;
+    letter-spacing:-.2px !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+}
+.summary-sub{
+    width:100% !important;
+    min-height:2.2em !important;
+    margin-top:2px !important;
+    font-size:8px !important;
+    line-height:1.15 !important;
+    text-align:center !important;
+    white-space:normal !important;
+    overflow:hidden !important;
+}
+@media(max-width:600px){
+    .summary-card{
+        min-height:72px !important;
+        padding:6px 2px !important;
+        gap:4px !important;
+    }
+    .summary-icon{
+        flex-basis:24px !important;
+        width:24px !important;
+        min-width:24px !important;
+        height:24px !important;
+        border-radius:7px !important;
+    }
+    .summary-icon svg{
+        width:15px !important;
+        height:15px !important;
+    }
+    .summary-label{
+        min-height:2.2em !important;
+        font-size:clamp(5px,1.45vw,8px) !important;
+        line-height:1.1 !important;
+    }
+    .summary-value,
+    #totalAcoes,
+    #totalFiis,
+    #totalRendaFixa{
+        font-size:clamp(6px,1.8vw,10px) !important;
+        line-height:1.1 !important;
+    }
+    .summary-sub{
+        min-height:2.2em !important;
+        font-size:clamp(4px,1.1vw,6px) !important;
+        line-height:1.1 !important;
+    }
+}
+@media(max-width:380px){
+    .summary-card{min-height:68px !important;padding:5px 1px !important;}
+    .summary-icon{flex-basis:21px !important;width:21px !important;min-width:21px !important;height:21px !important;}
+    .summary-icon svg{width:13px !important;height:13px !important;}
+}
+
 </style>
 
 </head>
@@ -5363,7 +5478,14 @@ function renderizarSetores(){
         segmentos[segmento].valor +=
             valorAtivo(ativo);
 
-        if(ativo.codigo){
+        // Na distribuição por segmento, mostrar tickers somente de FIIs
+        // e códigos de renda fixa. Os tickers das ações ficam ocultos,
+        // sem retirar as ações do cálculo dos percentuais dos segmentos.
+        const tipoAtivo = String(ativo.tipo || '').toLowerCase();
+        if(
+            ativo.codigo &&
+            (tipoAtivo === 'fiis' || tipoAtivo === 'renda_fixa')
+        ){
             segmentos[segmento].ativos.push(
                 String(ativo.codigo).trim()
             );
@@ -5438,7 +5560,7 @@ function renderizarSetores(){
                         ? tickers.map(codigo =>
                             `<span class="sector-ticker">${escaparHTML(codigo)}</span>`
                           ).join('')
-                        : '<span class="sector-empty">Sem ticker cadastrado</span>'
+                        : ''
                 }
 
             </div>
