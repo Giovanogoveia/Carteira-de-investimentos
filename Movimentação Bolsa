@@ -1,0 +1,995 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>Movimentações da Bolsa</title>
+
+<style>
+:root{
+ --bg:#06101c;
+ --surface:#0d1c2d;
+ --surface2:#11253a;
+ --border:#1d3852;
+ --text:#edf5ff;
+ --muted:#8ca4bd;
+ --blue:#3995ff;
+ --green:#20c997;
+ --cyan:#20c7d9;
+ --red:#ff647c;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:26px;
+ background:
+  radial-gradient(ellipse at 10% 0%,rgba(28,111,190,.16),transparent 38%),
+  radial-gradient(ellipse at 95% 20%,rgba(18,190,170,.08),transparent 32%),
+  var(--bg);
+ color:var(--text);
+ font-family:Inter,Segoe UI,Arial,sans-serif;
+ min-height:100vh;
+}
+
+.container{max-width:1150px;margin:auto}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+ padding:8px 0 5px;
+}
+
+.brand{
+ color:var(--cyan);
+ font-size:10px;
+ letter-spacing:2.5px;
+ font-weight:800;
+ margin-bottom:9px;
+}
+
+h1{
+ font-size:clamp(23px,3vw,31px);
+ letter-spacing:-.8px;
+ margin:0 0 7px;
+ font-weight:800;
+}
+
+.sub{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.5;
+}
+
+.tag{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ padding:10px 14px;
+ background:rgba(32,201,151,.08);
+ border:1px solid rgba(32,201,151,.23);
+ border-radius:30px;
+ color:var(--green);
+ font-size:11px;
+ font-weight:700;
+ white-space:nowrap;
+}
+
+/* CARDS */
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:16px;
+ margin:28px 0 21px;
+}
+
+.card{
+ background:linear-gradient(145deg,rgba(20,43,66,.98),rgba(9,24,40,.98));
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:21px;
+ min-height:153px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ position:relative;
+ overflow:hidden;
+ box-shadow:0 9px 30px rgba(0,0,0,.16);
+ transition:transform .2s,border-color .2s;
+}
+
+.card:hover{
+ transform:translateY(-3px);
+ border-color:#315d80;
+}
+
+.card::before{
+ content:"";
+ position:absolute;
+ top:0;
+ left:18px;
+ right:18px;
+ height:2px;
+ background:linear-gradient(90deg,transparent,var(--blue),transparent);
+ opacity:.65;
+}
+
+.card:nth-child(2)::before{
+ background:linear-gradient(90deg,transparent,var(--green),transparent);
+}
+
+.card:nth-child(3)::before{
+ background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+}
+
+.card-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+}
+
+.label{
+ color:var(--muted);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:.6px;
+ line-height:1.5;
+}
+
+.card-icon{
+ width:42px;
+ height:42px;
+ min-width:42px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:13px;
+ background:rgba(57,149,255,.12);
+ border:1px solid rgba(57,149,255,.16);
+}
+
+.card-icon svg{width:22px;height:22px}
+
+.card:nth-child(2) .card-icon{
+ background:rgba(32,201,151,.10);
+ border-color:rgba(32,201,151,.17);
+}
+
+.card:nth-child(3) .card-icon{
+ background:rgba(32,199,217,.10);
+ border-color:rgba(32,199,217,.17);
+}
+
+.value{
+ font-size:clamp(21px,2.5vw,30px);
+ font-weight:850;
+ letter-spacing:-.8px;
+ margin-top:12px;
+ overflow-wrap:anywhere;
+ line-height:1.15;
+}
+
+.blue{color:var(--blue)}
+.green{color:var(--green)}
+.cyan{color:var(--cyan)}
+.red{color:var(--red)}
+
+/* PAINÉIS */
+
+.panel{
+ background:linear-gradient(145deg,rgba(16,36,56,.97),rgba(10,25,41,.97));
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:23px;
+ margin-bottom:17px;
+ box-shadow:0 9px 30px rgba(0,0,0,.12);
+}
+
+.panel h2{
+ font-size:16px;
+ margin:0 0 6px;
+ letter-spacing:-.2px;
+}
+
+.description{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.6;
+ margin-bottom:19px;
+}
+
+.table-wrap{
+ width:100%;
+ overflow-x:auto;
+ -webkit-overflow-scrolling:touch;
+}
+
+table{
+ width:100%;
+ min-width:530px;
+ border-collapse:collapse;
+}
+
+th{
+ text-align:left;
+ color:#819bb5;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:.6px;
+ padding:13px;
+ border-bottom:1px solid #29445e;
+ white-space:nowrap;
+}
+
+td{
+ padding:16px 13px;
+ border-bottom:1px solid rgba(38,62,85,.65);
+ font-size:12px;
+}
+
+tr:last-child td{border:0}
+.right{text-align:right}
+.category{font-weight:750}
+
+.dot{
+ display:inline-block;
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ margin-right:9px;
+ box-shadow:0 0 9px currentColor;
+}
+
+.bar{
+ height:6px;
+ background:#1c3349;
+ border-radius:10px;
+ margin-top:8px;
+ overflow:hidden;
+}
+
+.bar span{
+ display:block;
+ height:100%;
+ border-radius:10px;
+}
+
+/* BOTÕES */
+
+.toolbar{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:21px 0;
+}
+
+button{
+ border:1px solid transparent;
+ border-radius:10px;
+ padding:12px 17px;
+ background:linear-gradient(135deg,#2389fa,#1265d2);
+ color:white;
+ font-size:12px;
+ font-weight:800;
+ cursor:pointer;
+ transition:all .2s;
+ box-shadow:0 4px 14px rgba(22,120,237,.18);
+}
+
+button:hover{
+ filter:brightness(1.13);
+ transform:translateY(-1px);
+}
+
+button.secondary{
+ background:#122a40;
+ border:1px solid #29445e;
+ box-shadow:none;
+}
+
+button:disabled{
+ opacity:.5;
+ cursor:wait;
+ transform:none;
+}
+
+/* CONFIGURAÇÃO */
+
+.config{
+ display:grid;
+ grid-template-columns:1fr 1fr auto;
+ gap:12px;
+ align-items:end;
+}
+
+.config[hidden]{display:none}
+
+label{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ font-weight:700;
+ margin-bottom:7px;
+}
+
+input{
+ width:100%;
+ padding:12px;
+ background:#071522;
+ border:1px solid #29445e;
+ border-radius:9px;
+ color:white;
+ outline:none;
+ font-size:12px;
+}
+
+input:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 0 3px rgba(57,149,255,.1);
+}
+
+.status{
+ font-size:11px;
+ color:var(--muted);
+ margin-top:13px;
+ line-height:1.8;
+}
+
+.error{
+ color:var(--red);
+ font-size:11px;
+ white-space:pre-wrap;
+ margin-top:12px;
+ line-height:1.6;
+}
+
+.footer{
+ color:#617991;
+ text-align:center;
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:1.2px;
+ margin-top:27px;
+ padding-bottom:10px;
+}
+
+/* TABLETS */
+
+@media(max-width:750px){
+ body{padding:17px}
+ .cards{gap:10px}
+ .card{padding:14px;min-height:137px}
+ .value{font-size:clamp(19px,3.2vw,25px)}
+ .label{font-size:9px}
+ .card-icon{
+  width:35px;
+  height:35px;
+  min-width:35px;
+  border-radius:10px;
+ }
+ .card-icon svg{width:19px;height:19px}
+ .panel{padding:17px}
+ .config{grid-template-columns:1fr}
+}
+
+/* CELULARES */
+
+@media(max-width:480px){
+
+ body{padding:12px 9px}
+
+ header{gap:10px}
+
+ h1{font-size:22px}
+
+ .sub{font-size:10px}
+
+ .tag{
+  padding:7px 10px;
+  font-size:9px;
+ }
+
+ /* CARDS HORIZONTAIS */
+
+ .cards{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+  margin:19px 0 15px;
+ }
+
+ .card{
+  min-width:0;
+  min-height:116px;
+  padding:10px 8px;
+  border-radius:12px;
+ }
+
+ .card-top{
+  align-items:flex-start;
+  gap:4px;
+ }
+
+ .label{
+  font-size:8px;
+  letter-spacing:.1px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+ }
+
+ .card-icon{
+  width:27px;
+  height:27px;
+  min-width:27px;
+  border-radius:8px;
+ }
+
+ .card-icon svg{width:15px;height:15px}
+
+ .value{
+  font-size:clamp(13px,4.2vw,19px);
+  letter-spacing:-.5px;
+  margin-top:10px;
+  line-height:1.2;
+ }
+
+ .card .sub{
+  font-size:8px;
+  line-height:1.3;
+  margin-top:5px;
+ }
+
+ /* BOTÕES */
+
+ .toolbar{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+  margin:15px 0;
+ }
+
+ button{
+  padding:11px 5px;
+  font-size:9px;
+  border-radius:8px;
+  white-space:nowrap;
+ }
+
+ /* PAINEL */
+
+ .panel{
+  padding:13px 10px;
+  border-radius:13px;
+  margin-bottom:12px;
+ }
+
+ .panel h2{font-size:14px}
+
+ .description{
+  font-size:10px;
+  margin-bottom:13px;
+ }
+
+ /* TABELA: TODAS AS COLUNAS NA MESMA TELA */
+
+ .table-wrap{
+  overflow-x:hidden;
+  width:100%;
+ }
+
+ table{
+  width:100%;
+  min-width:0;
+  table-layout:fixed;
+  border-collapse:collapse;
+ }
+
+ th{
+  font-size:7px;
+  padding:9px 3px;
+  letter-spacing:0;
+  white-space:normal;
+  line-height:1.3;
+ }
+
+ td{
+  font-size:9px;
+  padding:12px 3px;
+  overflow-wrap:anywhere;
+  line-height:1.4;
+ }
+
+ th:nth-child(1),td:nth-child(1){width:27%}
+ th:nth-child(2),td:nth-child(2){width:19%}
+ th:nth-child(3),td:nth-child(3){width:22%}
+ th:nth-child(4),td:nth-child(4){width:32%}
+
+ .category{
+  font-size:9px;
+  letter-spacing:-.3px;
+ }
+
+ .dot{
+  width:6px;
+  height:6px;
+  margin-right:3px;
+ }
+
+ .bar{
+  height:4px;
+  margin-top:5px;
+ }
+
+ .right{white-space:nowrap}
+
+ .status,.error{font-size:10px}
+
+ .footer{
+  font-size:9px;
+  margin-top:20px;
+ }
+}
+
+/* CELULARES MUITO ESTREITOS */
+
+@media(max-width:350px){
+
+ body{padding:10px 6px}
+
+ .cards{gap:5px}
+
+ .card{
+  padding:8px 6px;
+  min-height:108px;
+ }
+
+ .label{font-size:7px}
+
+ .card-icon{
+  width:23px;
+  height:23px;
+  min-width:23px;
+ }
+
+ .card-icon svg{
+  width:13px;
+  height:13px;
+ }
+
+ .value{font-size:13px}
+
+ .card .sub{font-size:7px}
+
+ button{
+  font-size:8px;
+  padding:10px 3px;
+ }
+
+ /* TABELA EM TELAS PEQUENAS */
+
+ th{
+  font-size:6px;
+  padding:8px 2px;
+ }
+
+ td{
+  font-size:8px;
+  padding:10px 2px;
+ }
+
+ .category{font-size:8px}
+
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div>
+  <div class="brand">PAINEL FINANCEIRO</div>
+  <h1>Movimentações da Bolsa</h1>
+  <div class="sub">Controle e acompanhamento dos lançamentos financeiros</div>
+ </div>
+ <div class="tag" id="status">● Aguardando conexão</div>
+</header>
+
+<!-- CARDS -->
+
+<div class="cards">
+
+ <div class="card">
+  <div class="card-top">
+   <div class="label">TOTAL DE LANÇAMENTOS</div>
+   <div class="card-icon" style="color:#3995ff">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+     <path d="M8 6h13M8 12h13M8 18h13"/>
+     <path d="M3 6h.01M3 12h.01M3 18h.01"/>
+    </svg>
+   </div>
+  </div>
+  <div class="value blue" id="total">—</div>
+  <div class="sub">Quantidade de registros</div>
+ </div>
+
+ <div class="card">
+  <div class="card-top">
+   <div class="label">SALDO LÍQUIDO</div>
+   <div class="card-icon" style="color:#20c997">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+     <rect x="2" y="5" width="20" height="14" rx="2"/>
+     <path d="M2 10h20M16 15h2"/>
+    </svg>
+   </div>
+  </div>
+  <div class="value green" id="valor">—</div>
+  <div class="sub">Resultado das movimentações</div>
+ </div>
+
+ <div class="card">
+  <div class="card-top">
+   <div class="label">CATEGORIAS</div>
+   <div class="card-icon" style="color:#20c7d9">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+     <path d="M4 4h7v7H4z"/>
+     <path d="M14 4h6v7h-6z"/>
+     <path d="M4 14h7v6H4z"/>
+     <path d="M14 14h6v6h-6z"/>
+    </svg>
+   </div>
+  </div>
+  <div class="value cyan" id="categorias">—</div>
+  <div class="sub">Categorias identificadas</div>
+ </div>
+
+</div>
+
+<!-- BOTÕES -->
+
+<div class="toolbar">
+ <button id="refresh" onclick="carregarDados()">↻ Atualizar</button>
+ <button class="secondary" onclick="mostrarConfig()">⚙ Supabase</button>
+ <button class="secondary" onclick="exportarCSV()">⇩ Exportar CSV</button>
+</div>
+
+<!-- DISTRIBUIÇÃO -->
+
+<section class="panel">
+ <h2>Distribuição por categoria</h2>
+ <div class="description">Quantidade de lançamentos e valores acumulados por categoria.</div>
+
+ <div class="table-wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>CATEGORIA</th>
+     <th class="right">LANÇAMENTOS</th>
+     <th>PARTICIPAÇÃO</th>
+     <th class="right">TOTAL</th>
+    </tr>
+   </thead>
+   <tbody id="linhas">
+    <tr><td colspan="4">Conectando ao banco de dados...</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="error" id="erro"></div>
+ <div class="status" id="atualizacao">Última atualização: aguardando conexão</div>
+</section>
+
+<!-- CONFIGURAÇÃO SUPABASE -->
+
+<section class="panel">
+ <h2>Configuração do Supabase</h2>
+ <div class="description">Conexão com a tabela public.movimentacoes_bolsa.</div>
+
+ <div class="config" id="config">
+  <div>
+   <label>URL do projeto</label>
+   <input id="url" value="https://pajxqphtoaufldptaldh.supabase.co">
+  </div>
+  <div>
+   <label>Chave pública</label>
+   <input id="key" type="password" value="sb_publishable_kyymk01GtvAVJvWCQRJu0Q_WW8RBsKR">
+  </div>
+  <button onclick="salvarConfig()">Conectar</button>
+ </div>
+
+ <div class="status">
+  Projeto: pajxqphtoaufldptaldh<br>
+  Tabela: public.movimentacoes_bolsa<br>
+  Colunas: categoria e valor<br>
+  Permissão necessária: SELECT via RLS.
+ </div>
+</section>
+
+<div class="footer">MINHA CARTEIRA • MONITORAMENTO FINANCEIRO</div>
+
+</div>
+
+<script>
+const SUPABASE_URL="https://pajxqphtoaufldptaldh.supabase.co";
+const SUPABASE_KEY="sb_publishable_kyymk01GtvAVJvWCQRJu0Q_WW8RBsKR";
+
+let dadosAtuais=[];
+let totalRegistros=0;
+let carregando=false;
+
+const moeda=v=>Number(v||0).toLocaleString("pt-BR",{
+ style:"currency",currency:"BRL"
+});
+
+const numero=v=>Number(v||0).toLocaleString("pt-BR");
+
+function mostrarStatus(texto,cor="#20c997"){
+ const el=document.getElementById("status");
+ el.textContent="● "+texto;
+ el.style.color=cor;
+}
+
+function mostrarConfig(){
+ const el=document.getElementById("config");
+ el.hidden=!el.hidden;
+}
+
+function salvarConfig(){
+ const url=document.getElementById("url").value.trim().replace(/\/+$/,"");
+ const key=document.getElementById("key").value.trim();
+
+ if(!url||!key){
+  alert("Informe a URL e a chave pública.");
+  return;
+ }
+
+ try{
+  const endereco=new URL(url);
+  if(endereco.protocol!=="https:")throw new Error();
+ }catch(e){
+  alert("Informe uma URL válida do Supabase.");
+  return;
+ }
+
+ localStorage.setItem("bolsa_supabase_url",url);
+ localStorage.setItem("bolsa_supabase_key",key);
+ carregarDados();
+}
+
+async function carregarDados(){
+ if(carregando)return;
+ carregando=true;
+
+ const url=(localStorage.getItem("bolsa_supabase_url")||SUPABASE_URL).replace(/\/+$/,"");
+ const key=(localStorage.getItem("bolsa_supabase_key")||SUPABASE_KEY).trim();
+ const botao=document.getElementById("refresh");
+
+ botao.disabled=true;
+ document.getElementById("erro").textContent="";
+
+ if(!key){
+  mostrarStatus("Chave não configurada","#ff647c");
+  document.getElementById("erro").textContent="Informe a chave pública do Supabase.";
+  botao.disabled=false;
+  carregando=false;
+  return;
+ }
+
+ mostrarStatus("Consultando Supabase","#f6bd4b");
+
+ try{
+  let registros=[];
+  let inicio=0;
+  const limite=1000;
+
+  while(true){
+   const resposta=await fetch(
+    url+"/rest/v1/movimentacoes_bolsa?select=categoria,valor&order=categoria.asc",
+    {
+     method:"GET",
+     headers:{
+      "apikey":key,
+      "Accept":"application/json",
+      "Range":inicio+"-"+(inicio+limite-1),
+      "Range-Unit":"items"
+     }
+    }
+   );
+
+   if(!resposta.ok){
+    const mensagem=await resposta.text();
+
+    if(resposta.status===401||resposta.status===403){
+     throw new Error(
+      "Acesso negado pelo Supabase.\n"+
+      "Verifique a chave pública e a política SELECT da tabela (RLS).\n\n"+
+      mensagem
+     );
+    }
+
+    throw new Error("Erro Supabase ("+resposta.status+"):\n"+mensagem);
+   }
+
+   const pagina=await resposta.json();
+
+   if(!Array.isArray(pagina)){
+    throw new Error("O Supabase não retornou uma lista de registros.");
+   }
+
+   registros=registros.concat(pagina);
+
+   if(pagina.length<limite)break;
+   inicio+=limite;
+  }
+
+  const agrupado={};
+
+  registros.forEach(item=>{
+   const categoria=item.categoria||"Sem categoria";
+   const valor=Number(item.valor);
+
+   if(!Number.isFinite(valor))return;
+
+   if(!agrupado[categoria]){
+    agrupado[categoria]={nome:categoria,qtd:0,valor:0};
+   }
+
+   agrupado[categoria].qtd++;
+   agrupado[categoria].valor+=valor;
+  });
+
+  dadosAtuais=Object.values(agrupado)
+   .sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+
+  totalRegistros=registros.length;
+
+  atualizarPainel();
+  mostrarStatus("Conectado ao Supabase");
+
+  document.getElementById("atualizacao").textContent=
+   "Última atualização: "+new Date().toLocaleString("pt-BR");
+
+  if(registros.length===0){
+   document.getElementById("erro").textContent=
+    "Consulta realizada, mas nenhum registro foi retornado. "+
+    "Verifique as permissões SELECT e as políticas RLS.";
+  }
+
+ }catch(e){
+  mostrarStatus("Falha na conexão","#ff647c");
+  document.getElementById("erro").textContent=e.message;
+ }finally{
+  botao.disabled=false;
+  carregando=false;
+ }
+}
+
+function corCategoria(nome){
+ const categoria=String(nome).toLowerCase();
+
+ if(categoria.includes("aporte"))return "#3995ff";
+
+ if(categoria.includes("operacao")||categoria.includes("operação"))
+  return "#ff647c";
+
+ if(
+  categoria.includes("rendimento")||
+  categoria.includes("dividendo")||
+  categoria.includes("jcp")
+ )return "#20c997";
+
+ return "#20c7d9";
+}
+
+function atualizarPainel(){
+ const totalValor=dadosAtuais.reduce((s,d)=>s+d.valor,0);
+ const totalAbsoluto=dadosAtuais.reduce((s,d)=>s+Math.abs(d.valor),0);
+
+ document.getElementById("total").textContent=numero(totalRegistros);
+
+ const campoValor=document.getElementById("valor");
+ campoValor.textContent=moeda(totalValor);
+ campoValor.className="value "+(
+  totalValor<0?"red":totalValor>0?"green":"cyan"
+ );
+
+ document.getElementById("categorias").textContent=numero(dadosAtuais.length);
+
+ const tabela=document.getElementById("linhas");
+
+ if(!dadosAtuais.length){
+  tabela.innerHTML='<tr><td colspan="4">Nenhum lançamento encontrado.</td></tr>';
+  return;
+ }
+
+ tabela.innerHTML=dadosAtuais.map(d=>{
+  const participacao=totalAbsoluto>0?Math.abs(d.valor)/totalAbsoluto*100:0;
+  const cor=corCategoria(d.nome);
+  const categoria=d.nome.toLowerCase();
+
+  const corValor=d.valor<0?"#ff647c":
+   categoria.includes("aporte")?"#3995ff":"#20c997";
+
+  return `
+   <tr>
+    <td>
+     <span class="dot" style="background:${cor};color:${cor}"></span>
+     <span class="category">${escapar(d.nome)}</span>
+    </td>
+    <td class="right">${numero(d.qtd)}</td>
+    <td>
+     <div>${participacao.toLocaleString("pt-BR",{maximumFractionDigits:2})}%</div>
+     <div class="bar">
+      <span style="width:${Math.min(participacao,100)}%;background:${cor}"></span>
+     </div>
+    </td>
+    <td class="right" style="font-weight:bold;color:${corValor}">
+     ${moeda(d.valor)}
+    </td>
+   </tr>
+  `;
+ }).join("");
+}
+
+function escapar(texto){
+ return String(texto).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[c]);
+}
+
+function exportarCSV(){
+ if(!dadosAtuais.length){
+  alert("Não existem dados para exportar.");
+  return;
+ }
+
+ const linhas=[
+  ["Categoria","Quantidade de lançamentos","Total em valor"],
+  ...dadosAtuais.map(d=>[d.nome,d.qtd,d.valor.toFixed(2)])
+ ];
+
+ const csv="\uFEFF"+linhas.map(l=>
+  l.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")
+ ).join("\n");
+
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+ const link=document.createElement("a");
+ const objetoURL=URL.createObjectURL(blob);
+
+ link.href=objetoURL;
+ link.download="movimentacoes_bolsa.csv";
+ link.click();
+
+ setTimeout(()=>URL.revokeObjectURL(objetoURL),1000);
+}
+
+document.getElementById("url").value=
+ localStorage.getItem("bolsa_supabase_url")||SUPABASE_URL;
+
+document.getElementById("key").value=
+ localStorage.getItem("bolsa_supabase_key")||SUPABASE_KEY;
+
+if(!localStorage.getItem("bolsa_supabase_key")){
+ localStorage.setItem("bolsa_supabase_key",SUPABASE_KEY);
+}
+
+if(!localStorage.getItem("bolsa_supabase_url")){
+ localStorage.setItem("bolsa_supabase_url",SUPABASE_URL);
+}
+
+carregarDados();
+setInterval(carregarDados,60000);
+</script>
+</body>
+</html>
