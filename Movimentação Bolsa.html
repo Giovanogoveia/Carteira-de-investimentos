@@ -1,4 +1,6 @@
-
+<br>
+<br>
+<br>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -18,6 +20,7 @@
  --blue:#3995ff;
  --green:#20c997;
  --cyan:#20c7d9;
+ --orange:#ffb454;
  --red:#ff647c;
 }
 
@@ -85,8 +88,8 @@ h1{
 
 .cards{
  display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:16px;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:13px;
  margin:28px 0 21px;
 }
 
@@ -94,7 +97,7 @@ h1{
  background:linear-gradient(145deg,rgba(20,43,66,.98),rgba(9,24,40,.98));
  border:1px solid var(--border);
  border-radius:17px;
- padding:21px;
+ padding:19px;
  min-height:153px;
  display:flex;
  flex-direction:column;
@@ -129,6 +132,10 @@ h1{
  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
 }
 
+.card:nth-child(4)::before{
+ background:linear-gradient(90deg,transparent,var(--orange),transparent);
+}
+
 .card-top{
  display:flex;
  align-items:center;
@@ -140,7 +147,7 @@ h1{
  color:var(--muted);
  font-size:10px;
  font-weight:800;
- letter-spacing:.6px;
+ letter-spacing:.5px;
  line-height:1.5;
 }
 
@@ -168,8 +175,13 @@ h1{
  border-color:rgba(32,199,217,.17);
 }
 
+.card:nth-child(4) .card-icon{
+ background:rgba(255,180,84,.10);
+ border-color:rgba(255,180,84,.17);
+}
+
 .value{
- font-size:clamp(21px,2.5vw,30px);
+ font-size:clamp(18px,2vw,27px);
  font-weight:850;
  letter-spacing:-.8px;
  margin-top:12px;
@@ -180,6 +192,7 @@ h1{
 .blue{color:var(--blue)}
 .green{color:var(--green)}
 .cyan{color:var(--cyan)}
+.orange{color:var(--orange)}
 .red{color:var(--red)}
 
 /* PAINÉIS */
@@ -214,7 +227,7 @@ h1{
 
 table{
  width:100%;
- min-width:530px;
+ min-width:400px;
  border-collapse:collapse;
 }
 
@@ -246,20 +259,6 @@ tr:last-child td{border:0}
  border-radius:50%;
  margin-right:9px;
  box-shadow:0 0 9px currentColor;
-}
-
-.bar{
- height:6px;
- background:#1c3349;
- border-radius:10px;
- margin-top:8px;
- overflow:hidden;
-}
-
-.bar span{
- display:block;
- height:100%;
- border-radius:10px;
 }
 
 /* BOTÕES */
@@ -365,17 +364,17 @@ input:focus{
 
 @media(max-width:750px){
  body{padding:17px}
- .cards{gap:10px}
- .card{padding:14px;min-height:137px}
- .value{font-size:clamp(19px,3.2vw,25px)}
+ .cards{gap:9px}
+ .card{padding:13px;min-height:137px}
+ .value{font-size:clamp(16px,2.5vw,22px)}
  .label{font-size:9px}
  .card-icon{
-  width:35px;
-  height:35px;
-  min-width:35px;
-  border-radius:10px;
+  width:32px;
+  height:32px;
+  min-width:32px;
+  border-radius:9px;
  }
- .card-icon svg{width:19px;height:19px}
+ .card-icon svg{width:17px;height:17px}
  .panel{padding:17px}
  .config{grid-template-columns:1fr}
 }
@@ -387,9 +386,7 @@ input:focus{
  body{padding:12px 9px}
 
  header{gap:10px}
-
  h1{font-size:22px}
-
  .sub{font-size:10px}
 
  .tag{
@@ -397,51 +394,51 @@ input:focus{
   font-size:9px;
  }
 
- /* CARDS HORIZONTAIS */
+ /* QUATRO CARDS HORIZONTAIS */
 
  .cards{
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:7px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:5px;
   margin:19px 0 15px;
  }
 
  .card{
   min-width:0;
-  min-height:116px;
-  padding:10px 8px;
-  border-radius:12px;
+  min-height:113px;
+  padding:9px 6px;
+  border-radius:11px;
  }
 
  .card-top{
   align-items:flex-start;
-  gap:4px;
+  gap:3px;
  }
 
  .label{
-  font-size:8px;
-  letter-spacing:.1px;
+  font-size:7px;
+  letter-spacing:0;
   line-height:1.4;
   overflow-wrap:anywhere;
  }
 
  .card-icon{
-  width:27px;
-  height:27px;
-  min-width:27px;
-  border-radius:8px;
+  width:24px;
+  height:24px;
+  min-width:24px;
+  border-radius:7px;
  }
 
- .card-icon svg{width:15px;height:15px}
+ .card-icon svg{width:14px;height:14px}
 
  .value{
-  font-size:clamp(13px,4.2vw,19px);
+  font-size:clamp(11px,3.3vw,16px);
   letter-spacing:-.5px;
   margin-top:10px;
   line-height:1.2;
  }
 
  .card .sub{
-  font-size:8px;
+  font-size:7px;
   line-height:1.3;
   margin-top:5px;
  }
@@ -477,7 +474,7 @@ input:focus{
   margin-bottom:13px;
  }
 
- /* TABELA: TODAS AS COLUNAS NA MESMA TELA */
+ /* TABELA COM TRÊS COLUNAS */
 
  .table-wrap{
   overflow-x:hidden;
@@ -492,8 +489,8 @@ input:focus{
  }
 
  th{
-  font-size:7px;
-  padding:9px 3px;
+  font-size:8px;
+  padding:10px 4px;
   letter-spacing:0;
   white-space:normal;
   line-height:1.3;
@@ -501,30 +498,21 @@ input:focus{
 
  td{
   font-size:9px;
-  padding:12px 3px;
+  padding:12px 4px;
   overflow-wrap:anywhere;
   line-height:1.4;
  }
 
- th:nth-child(1),td:nth-child(1){width:27%}
- th:nth-child(2),td:nth-child(2){width:19%}
- th:nth-child(3),td:nth-child(3){width:22%}
- th:nth-child(4),td:nth-child(4){width:32%}
+ th:nth-child(1),td:nth-child(1){width:38%}
+ th:nth-child(2),td:nth-child(2){width:25%}
+ th:nth-child(3),td:nth-child(3){width:37%}
 
- .category{
-  font-size:9px;
-  letter-spacing:-.3px;
- }
+ .category{font-size:9px}
 
  .dot{
   width:6px;
   height:6px;
   margin-right:3px;
- }
-
- .bar{
-  height:4px;
-  margin-top:5px;
  }
 
  .right{white-space:nowrap}
@@ -543,39 +531,37 @@ input:focus{
 
  body{padding:10px 6px}
 
- .cards{gap:5px}
+ .cards{gap:4px}
 
  .card{
-  padding:8px 6px;
-  min-height:108px;
+  padding:7px 5px;
+  min-height:105px;
  }
 
- .label{font-size:7px}
+ .label{font-size:6.5px}
 
  .card-icon{
-  width:23px;
-  height:23px;
-  min-width:23px;
+  width:21px;
+  height:21px;
+  min-width:21px;
  }
 
  .card-icon svg{
-  width:13px;
-  height:13px;
+  width:12px;
+  height:12px;
  }
 
- .value{font-size:13px}
+ .value{font-size:11px}
 
- .card .sub{font-size:7px}
+ .card .sub{font-size:6px}
 
  button{
   font-size:8px;
   padding:10px 3px;
  }
 
- /* TABELA EM TELAS PEQUENAS */
-
  th{
-  font-size:6px;
+  font-size:7px;
   padding:8px 2px;
  }
 
@@ -585,7 +571,6 @@ input:focus{
  }
 
  .category{font-size:8px}
-
 }
 </style>
 </head>
@@ -650,6 +635,20 @@ input:focus{
   <div class="sub">Categorias identificadas</div>
  </div>
 
+ <div class="card">
+  <div class="card-top">
+   <div class="label">APLICAÇÃO LÍQUIDA</div>
+   <div class="card-icon" style="color:#ffb454">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M3 17l6-6 4 4 8-9"/>
+     <path d="M15 6h6v6"/>
+    </svg>
+   </div>
+  </div>
+  <div class="value orange" id="aplicacao">—</div>
+  <div class="sub">Compras menos aportes</div>
+ </div>
+
 </div>
 
 <!-- BOTÕES -->
@@ -672,12 +671,11 @@ input:focus{
     <tr>
      <th>CATEGORIA</th>
      <th class="right">LANÇAMENTOS</th>
-     <th>PARTICIPAÇÃO</th>
      <th class="right">TOTAL</th>
     </tr>
    </thead>
    <tbody id="linhas">
-    <tr><td colspan="4">Conectando ao banco de dados...</td></tr>
+    <tr><td colspan="3">Conectando ao banco de dados...</td></tr>
    </tbody>
   </table>
  </div>
@@ -725,7 +723,8 @@ let totalRegistros=0;
 let carregando=false;
 
 const moeda=v=>Number(v||0).toLocaleString("pt-BR",{
- style:"currency",currency:"BRL"
+ style:"currency",
+ currency:"BRL"
 });
 
 const numero=v=>Number(v||0).toLocaleString("pt-BR");
@@ -762,6 +761,18 @@ function salvarConfig(){
  localStorage.setItem("bolsa_supabase_key",key);
  carregarDados();
 }
+
+/* NORMALIZAÇÃO DAS CATEGORIAS */
+
+function normalizarCategoria(nome){
+ return String(nome||"")
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"")
+  .trim()
+  .toLowerCase();
+}
+
+/* CONSULTA AO SUPABASE */
 
 async function carregarDados(){
  if(carregando)return;
@@ -838,7 +849,11 @@ async function carregarDados(){
    if(!Number.isFinite(valor))return;
 
    if(!agrupado[categoria]){
-    agrupado[categoria]={nome:categoria,qtd:0,valor:0};
+    agrupado[categoria]={
+     nome:categoria,
+     qtd:0,
+     valor:0
+    };
    }
 
    agrupado[categoria].qtd++;
@@ -871,13 +886,14 @@ async function carregarDados(){
  }
 }
 
+/* CORES DAS CATEGORIAS */
+
 function corCategoria(nome){
- const categoria=String(nome).toLowerCase();
+ const categoria=normalizarCategoria(nome);
 
- if(categoria.includes("aporte"))return "#3995ff";
+ if(categoria==="aporte")return "#3995ff";
 
- if(categoria.includes("operacao")||categoria.includes("operação"))
-  return "#ff647c";
+ if(categoria==="operacao_bolsa")return "#ff647c";
 
  if(
   categoria.includes("rendimento")||
@@ -888,9 +904,30 @@ function corCategoria(nome){
  return "#20c7d9";
 }
 
+/* CÁLCULO DOS INDICADORES E TABELA */
+
+function calcularAplicacao(){
+
+ const totalCompras=dadosAtuais
+  .filter(d=>normalizarCategoria(d.nome)==="operacao_bolsa")
+  .reduce((s,d)=>s+Math.abs(d.valor),0);
+
+ const totalAportes=dadosAtuais
+  .filter(d=>normalizarCategoria(d.nome)==="aporte")
+  .reduce((s,d)=>s+d.valor,0);
+
+ const aplicacaoLiquida=totalCompras-totalAportes;
+
+ return{
+  totalCompras,
+  totalAportes,
+  aplicacaoLiquida
+ };
+}
+
 function atualizarPainel(){
+
  const totalValor=dadosAtuais.reduce((s,d)=>s+d.valor,0);
- const totalAbsoluto=dadosAtuais.reduce((s,d)=>s+Math.abs(d.valor),0);
 
  document.getElementById("total").textContent=numero(totalRegistros);
 
@@ -902,20 +939,33 @@ function atualizarPainel(){
 
  document.getElementById("categorias").textContent=numero(dadosAtuais.length);
 
+ /* CARD APLICAÇÃO LÍQUIDA */
+
+ const resultado=calcularAplicacao();
+
+ const campoAplicacao=document.getElementById("aplicacao");
+
+ campoAplicacao.textContent=moeda(resultado.aplicacaoLiquida);
+ campoAplicacao.className="value "+(
+  resultado.aplicacaoLiquida<0?"green":"orange"
+ );
+
+ /* TABELA */
+
  const tabela=document.getElementById("linhas");
 
  if(!dadosAtuais.length){
-  tabela.innerHTML='<tr><td colspan="4">Nenhum lançamento encontrado.</td></tr>';
+  tabela.innerHTML='<tr><td colspan="3">Nenhum lançamento encontrado.</td></tr>';
   return;
  }
 
  tabela.innerHTML=dadosAtuais.map(d=>{
-  const participacao=totalAbsoluto>0?Math.abs(d.valor)/totalAbsoluto*100:0;
+
   const cor=corCategoria(d.nome);
-  const categoria=d.nome.toLowerCase();
+  const categoria=normalizarCategoria(d.nome);
 
   const corValor=d.valor<0?"#ff647c":
-   categoria.includes("aporte")?"#3995ff":"#20c997";
+   categoria==="aporte"?"#3995ff":"#20c997";
 
   return `
    <tr>
@@ -924,12 +974,6 @@ function atualizarPainel(){
      <span class="category">${escapar(d.nome)}</span>
     </td>
     <td class="right">${numero(d.qtd)}</td>
-    <td>
-     <div>${participacao.toLocaleString("pt-BR",{maximumFractionDigits:2})}%</div>
-     <div class="bar">
-      <span style="width:${Math.min(participacao,100)}%;background:${cor}"></span>
-     </div>
-    </td>
     <td class="right" style="font-weight:bold;color:${corValor}">
      ${moeda(d.valor)}
     </td>
@@ -937,6 +981,8 @@ function atualizarPainel(){
   `;
  }).join("");
 }
+
+/* PROTEÇÃO DOS NOMES */
 
 function escapar(texto){
  return String(texto).replace(/[&<>"']/g,c=>({
@@ -948,22 +994,39 @@ function escapar(texto){
  })[c]);
 }
 
+/* EXPORTAÇÃO CSV */
+
 function exportarCSV(){
+
  if(!dadosAtuais.length){
   alert("Não existem dados para exportar.");
   return;
  }
 
+ const resultado=calcularAplicacao();
+
  const linhas=[
   ["Categoria","Quantidade de lançamentos","Total em valor"],
-  ...dadosAtuais.map(d=>[d.nome,d.qtd,d.valor.toFixed(2)])
+  ...dadosAtuais.map(d=>[
+   d.nome,
+   d.qtd,
+   d.valor.toFixed(2)
+  ]),
+  [],
+  ["RESUMO DA APLICAÇÃO"],
+  ["Compras de ativos","",resultado.totalCompras.toFixed(2)],
+  ["Aportes recebidos","",resultado.totalAportes.toFixed(2)],
+  ["Aplicação líquida","",resultado.aplicacaoLiquida.toFixed(2)]
  ];
 
  const csv="\uFEFF"+linhas.map(l=>
-  l.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")
+  l.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")
  ).join("\n");
 
- const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+ const blob=new Blob([csv],{
+  type:"text/csv;charset=utf-8;"
+ });
+
  const link=document.createElement("a");
  const objetoURL=URL.createObjectURL(blob);
 
@@ -973,6 +1036,8 @@ function exportarCSV(){
 
  setTimeout(()=>URL.revokeObjectURL(objetoURL),1000);
 }
+
+/* INICIALIZAÇÃO */
 
 document.getElementById("url").value=
  localStorage.getItem("bolsa_supabase_url")||SUPABASE_URL;
