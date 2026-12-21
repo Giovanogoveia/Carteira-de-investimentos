@@ -1,551 +1,533 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050D19">
 <title>Minha Jornada</title>
 
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#050D19;
-  --panel:#101E32;
-  --line:#294563;
-  --text:#F4F8FF;
-  --muted:#91A8C2;
-  --blue:#258BFF;
-  --green:#36E6A0;
-  --amber:#FFB547;
-  --red:#FF5D70;
+:root {
+  --bg: #050D19;
+  --panel: #101E32;
+  --line: #294563;
+  --text: #F4F8FF;
+  --muted: #91A8C2;
+  --blue: #258BFF;
+  --green: #36E6A0;
+  --amber: #FFB547;
+  --red: #FF5D70;
 }
 
-*{box-sizing:border-box}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-body{
-  margin:0;
-  min-height:100vh;
+body {
   background:
-    radial-gradient(ellipse at 50% -10%,#123D70 0%,transparent 45%),
-    var(--bg);
-  color:var(--text);
-  font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
-  padding:calc(18px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+    radial-gradient(circle at top, #102B4A 0%, var(--bg) 55%);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  padding: 20px 14px;
 }
 
-main{
-  width:100%;
-  max-width:520px;
-  margin:auto;
+.container {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
 }
 
-header{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  margin:4px 2px 22px;
+header {
+  text-align: center;
+  margin-bottom: 25px;
 }
 
-.logo{
-  width:48px;
-  height:48px;
-  border-radius:16px;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(135deg,#29A5FF,#1258D6);
-  box-shadow:0 5px 22px #168AFF55;
-  font-size:25px;
+header h1 {
+  font-size: 27px;
+  font-weight: 800;
+  margin-bottom: 7px;
 }
 
-h1{
-  font-size:23px;
-  margin:0 0 4px;
-  font-weight:800;
-  letter-spacing:-.5px;
+header p {
+  color: var(--muted);
+  font-size: 13px;
 }
 
-.subtitle{
-  color:var(--muted);
-  font-size:13px;
+.painel {
+  background: linear-gradient(145deg, #132943, #0C192B);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 16px;
 }
 
-.card{
-  background:linear-gradient(145deg,#142943,#0D192B);
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:18px;
-  margin:13px 0;
-  box-shadow:0 10px 30px #00000035;
+.titulo-secao {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 18px;
 }
 
-.section-title{
-  font-size:14px;
-  font-weight:750;
-  margin:0 0 16px;
+.campo {
+  margin-bottom: 17px;
 }
 
-.section-title span{
-  color:#48A9FF;
-  margin-right:5px;
+.campo:last-child {
+  margin-bottom: 0;
 }
 
-.fields{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:13px;
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
 }
 
-.field label{
-  display:block;
-  color:#B8CBE0;
-  font-size:13px;
-  font-weight:650;
-  margin-bottom:7px;
+input[type="time"] {
+  width: 100%;
+  height: 53px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #071525;
+  color: white;
+  padding: 0 14px;
+  font-size: 21px;
+  font-weight: 700;
+  outline: none;
+  color-scheme: dark;
 }
 
-input[type=time]{
-  appearance:none;
-  -webkit-appearance:none;
-  width:100%;
-  height:57px;
-  border:1px solid #345477;
-  border-radius:13px;
-  background:#081629;
-  color:#FFFFFF;
-  padding:0 14px;
-  font:600 22px system-ui;
-  outline:none;
+input[type="time"]:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px #258BFF30;
 }
 
-input[type=time]:focus{
-  border-color:#35A1FF;
-  box-shadow:0 0 0 3px #258BFF30;
+.resultados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
-button{
-  width:100%;
-  min-height:52px;
-  border:0;
-  border-radius:13px;
-  background:linear-gradient(100deg,#168EFF,#245FE0);
-  box-shadow:0 7px 22px #168EFF40;
-  color:white;
-  font-size:15px;
-  font-weight:750;
-  margin-top:17px;
-  cursor:pointer;
+.card-resultado {
+  min-width: 0;
+  padding: 19px 8px;
+  border-radius: 17px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
 }
 
-button:active{
-  transform:scale(.98);
+.card-resultado span {
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.4;
 }
 
-.hero{
-  padding:23px 18px;
-  text-align:center;
-  background:linear-gradient(145deg,#102D4C,#102238);
-  border:1px solid #2877B8;
-  box-shadow:0 10px 30px #0879D922;
+.card-resultado strong {
+  font-size: clamp(25px, 7vw, 36px);
+  font-weight: 900;
+  white-space: nowrap;
 }
 
-.eyebrow{
-  color:#A6D4FF;
-  font-size:11px;
-  letter-spacing:1.2px;
-  font-weight:800;
+.card-resultado small {
+  font-size: 11px;
 }
 
-.result{
-  font-size:clamp(43px,13vw,60px);
-  font-weight:850;
-  letter-spacing:-2px;
-  color:#39E6A0;
-  text-shadow:0 0 25px #36E6A033;
-  margin:9px 0;
-  line-height:1.2;
-  font-variant-numeric:tabular-nums;
+.normal {
+  background: linear-gradient(145deg, #103D35, #102B2A);
+  border: 1px solid var(--green);
+  color: var(--green);
 }
 
-.hero-caption{
-  color:#B8CCE0;
-  font-size:13px;
+.limite {
+  background: linear-gradient(145deg, #49351C, #302719);
+  border: 1px solid var(--amber);
+  color: var(--amber);
 }
 
-.pill{
-  display:inline-flex;
-  align-items:center;
-  margin-top:14px;
-  padding:7px 13px;
-  border-radius:30px;
-  background:#123E35;
-  color:#58F0B4;
-  border:1px solid #20775C;
-  font-size:11px;
-  font-weight:800;
+.info-card {
+  background: #0C1B2D;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 16px;
+  margin-bottom: 12px;
 }
 
-.stats{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
+.info-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #29456370;
+  font-size: 13px;
 }
 
-.stat{
-  padding:14px;
-  background:linear-gradient(145deg,#0B1B30,#10243B);
-  border:1px solid #29435F;
-  border-radius:15px;
-  min-width:0;
+.info-linha:last-child {
+  border-bottom: none;
 }
 
-.stat-label{
-  color:#9CB2CB;
-  font-size:11px;
-  line-height:1.4;
-  min-height:30px;
+.info-linha span {
+  color: var(--muted);
 }
 
-.stat-value{
-  color:#F3F7FF;
-  font-size:21px;
-  font-weight:800;
-  margin-top:6px;
-  white-space:nowrap;
-  font-variant-numeric:tabular-nums;
+.info-linha strong {
+  font-size: 14px;
+  text-align: right;
 }
 
-.blue{color:#48ACFF}
-.amber{color:#FFBD59}
-
-.progress-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  color:#EAF3FF;
-  font-size:13px;
-  font-weight:700;
+.progresso-titulo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 10px;
 }
 
-.progress-head small{
-  color:#48B1FF;
-  font-weight:800;
+.progresso-titulo span {
+  color: var(--muted);
 }
 
-.track{
-  height:11px;
-  background:#263C55;
-  border-radius:20px;
-  overflow:hidden;
-  margin:14px 0 9px;
+.barra-fundo {
+  height: 11px;
+  background: #071525;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
 }
 
-.bar{
-  height:100%;
-  width:0;
-  background:linear-gradient(90deg,#168EFF,#36E6A0);
-  box-shadow:0 0 12px #36E6A044;
-  border-radius:20px;
-  transition:width .3s;
+.barra {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--green));
+  border-radius: 20px;
+  transition: width .3s ease;
 }
 
-.message{
-  color:#C1D3E7;
-  font-size:13px;
-  line-height:1.6;
-  margin:13px 0 0;
+.status {
+  padding: 13px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 15px;
+  background: #17283D;
+  color: var(--muted);
 }
 
-.notice{
-  padding:12px;
-  border-radius:12px;
-  background:#3D202A;
-  border:1px solid #A84055;
-  color:#FFB1BD;
-  font-size:12px;
-  margin-top:12px;
-  display:none;
+.status.ok {
+  background: #10352F;
+  color: var(--green);
 }
 
-footer{
-  color:#8198B2;
-  font-size:11px;
-  line-height:1.6;
-  padding:4px;
+.status.alerta {
+  background: #382B19;
+  color: var(--amber);
 }
 
-@media(min-width:430px){
-  .fields{
-    grid-template-columns:1fr 1fr;
+.status.erro {
+  background: #3A2028;
+  color: var(--red);
+}
+
+.botao {
+  width: 100%;
+  height: 52px;
+  background: linear-gradient(135deg, #258BFF, #1265D5);
+  border: none;
+  border-radius: 13px;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 17px;
+}
+
+.botao:active {
+  transform: scale(.98);
+}
+
+.rodape {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+@media (max-width: 350px) {
+  .painel {
+    padding: 15px;
   }
-  .field:first-child{
-    grid-column:1/-1;
-  }
-}
 
-@media(max-width:360px){
-  body{
-    padding-left:10px;
-    padding-right:10px;
+  .card-resultado {
+    padding: 15px 5px;
   }
-  .card{padding:15px}
-  .stat{padding:11px}
-  .stat-value{font-size:19px}
+
+  .card-resultado span {
+    font-size: 9px;
+  }
 }
 </style>
 </head>
 
 <body>
-<main>
 
-<header>
-  <div class="logo">◷</div>
-  <div>
+<div class="container">
+
+  <header>
     <h1>Minha Jornada</h1>
-    <div class="subtitle">Controle inteligente de horário de trabalho</div>
-  </div>
-</header>
+    <p>Controle diário da sua jornada de trabalho</p>
+  </header>
 
-<section class="card">
+  <section class="painel">
 
-  <h2 class="section-title"><span>01</span> Informe seus horários</h2>
+    <div class="titulo-secao">Horários de trabalho</div>
 
-  <div class="fields">
-
-    <div class="field">
-      <label for="entrada">Entrada</label>
-      <input id="entrada" type="time" value="07:00">
+    <div class="campo">
+      <label for="entrada">Entrada no trabalho</label>
+      <input type="time" id="entrada" value="07:00">
     </div>
 
-    <div class="field">
+    <div class="campo">
       <label for="almoco">Saída para almoço</label>
-      <input id="almoco" type="time" value="11:30">
+      <input type="time" id="almoco" value="11:30">
     </div>
 
-    <div class="field">
+    <div class="campo">
       <label for="retorno">Retorno do almoço</label>
-      <input id="retorno" type="time" value="12:30">
+      <input type="time" id="retorno" value="12:30">
+    </div>
+
+    <button class="botao" id="recalcular" type="button">
+      CALCULAR JORNADA
+    </button>
+
+  </section>
+
+  <div class="resultados" aria-live="polite">
+
+    <div class="card-resultado normal">
+      <span>SAÍDA PARA COMPLETAR</span>
+      <strong id="saidaNormal">16:24</strong>
+      <small>Jornada de 8h24</small>
+    </div>
+
+    <div class="card-resultado limite">
+      <span>LIMITE MÁXIMO DE SAÍDA</span>
+      <strong id="saidaLimite">18:00</strong>
+      <small>Máximo de 10 horas</small>
     </div>
 
   </div>
 
-  <button id="recalcular" type="button">
-    Atualizar cálculo
-  </button>
+  <section class="painel">
 
-</section>
+    <div class="titulo-secao">Resumo da jornada</div>
 
-<section class="card hero" aria-live="polite">
+    <div class="info-card">
 
-  <div class="eyebrow">SAÍDA PARA COMPLETAR 8H24</div>
+      <div class="info-linha">
+        <span>Trabalhado antes do almoço</span>
+        <strong id="tempoAntes">04h30</strong>
+      </div>
 
-  <div class="result" id="saidaNormal">16:24</div>
+      <div class="info-linha">
+        <span>Intervalo de almoço</span>
+        <strong id="tempoAlmoco">01h00</strong>
+      </div>
 
-  <div class="hero-caption" id="legendaSaida">
-    Horário previsto para completar sua jornada normal.
-  </div>
+      <div class="info-linha">
+        <span>Falta para completar 8h24</span>
+        <strong id="falta">03h54</strong>
+      </div>
 
-  <div class="pill" id="status">Cálculo atualizado</div>
+      <div class="info-linha">
+        <span>Margem até o limite máximo</span>
+        <strong id="margem">01h36</strong>
+      </div>
 
-</section>
-
-<section class="card">
-
-  <h2 class="section-title"><span>02</span> Resumo da jornada</h2>
-
-  <div class="stats">
-
-    <div class="stat">
-      <div class="stat-label">Trabalhado antes do almoço</div>
-      <div class="stat-value" id="tempoAntes">04h30</div>
     </div>
 
-    <div class="stat">
-      <div class="stat-label">Falta após o retorno</div>
-      <div class="stat-value blue" id="falta">03h54</div>
+    <div class="progresso-titulo">
+      <span>Progresso da jornada normal</span>
+      <strong id="percentual">53,6%</strong>
     </div>
 
-    <div class="stat">
-      <div class="stat-label">Limite máximo de saída</div>
-      <div class="stat-value amber" id="saidaLimite">18:00</div>
+    <div class="barra-fundo">
+      <div class="barra" id="barra"></div>
     </div>
 
-    <div class="stat">
-      <div class="stat-label">Margem até o limite</div>
-      <div class="stat-value" id="margem">01h36</div>
+    <div class="status ok" id="status">
+      Jornada em andamento.
     </div>
 
-  </div>
-</section>
+  </section>
 
-<section class="card">
-
-  <div class="progress-head">
-    <span>Jornada cumprida antes do almoço</span>
-    <small id="percentual">53,6%</small>
+  <div class="rodape">
+    Jornada normal: 8h24 de trabalho efetivo.<br>
+    Limite máximo: 10h de trabalho efetivo.<br>
+    O intervalo de almoço não é contabilizado.
   </div>
 
-  <div class="track">
-    <div class="bar" id="barra"></div>
-  </div>
-
-  <p class="message" id="mensagem">
-    Após retornar do almoço, faltam 03h54 para completar 8h24.
-  </p>
-
-  <div class="notice" id="aviso"></div>
-
-</section>
-
-<footer>
-  Jornada normal: 8h24.<br>
-  Limite máximo: 10h efetivamente trabalhadas.<br>
-  O intervalo de almoço não entra na soma.
-</footer>
-
-</main>
+</div>
 
 <script>
-(() => {
+const JORNADA_NORMAL = 504;
+const JORNADA_LIMITE = 600;
 
-  const JORNADA = 504;
-  const LIMITE = 600;
+const entrada = document.getElementById("entrada");
+const almoco = document.getElementById("almoco");
+const retorno = document.getElementById("retorno");
 
-  const $ = id => document.getElementById(id);
+const saidaNormal = document.getElementById("saidaNormal");
+const saidaLimite = document.getElementById("saidaLimite");
 
-  function toMinutes(value){
+const tempoAntes = document.getElementById("tempoAntes");
+const tempoAlmoco = document.getElementById("tempoAlmoco");
+const falta = document.getElementById("falta");
+const margem = document.getElementById("margem");
 
-    if(!value || !/^\d{2}:\d{2}$/.test(value))
-      return null;
+const percentual = document.getElementById("percentual");
+const barra = document.getElementById("barra");
+const status = document.getElementById("status");
 
-    const [h,m] = value.split(':').map(Number);
+function converterMinutos(horario) {
+  if (!horario) return null;
 
-    return h * 60 + m;
+  const partes = horario.split(":");
+  return Number(partes[0]) * 60 + Number(partes[1]);
+}
+
+function formatarHora(minutos) {
+  minutos = ((minutos % 1440) + 1440) % 1440;
+
+  const horas = Math.floor(minutos / 60);
+  const mins = minutos % 60;
+
+  return String(horas).padStart(2, "0") + ":" +
+         String(mins).padStart(2, "0");
+}
+
+function formatarDuracao(minutos) {
+  minutos = Math.max(0, minutos);
+
+  const horas = Math.floor(minutos / 60);
+  const mins = minutos % 60;
+
+  return String(horas).padStart(2, "0") + "h" +
+         String(mins).padStart(2, "0");
+}
+
+function mostrarErro(mensagem) {
+  saidaNormal.textContent = "--:--";
+  saidaLimite.textContent = "--:--";
+
+  tempoAntes.textContent = "--";
+  tempoAlmoco.textContent = "--";
+  falta.textContent = "--";
+  margem.textContent = "--";
+
+  percentual.textContent = "0%";
+  barra.style.width = "0%";
+
+  status.className = "status erro";
+  status.textContent = mensagem;
+}
+
+function calcular() {
+  const inicio = converterMinutos(entrada.value);
+  const saidaAlmoco = converterMinutos(almoco.value);
+  const volta = converterMinutos(retorno.value);
+
+  if (inicio === null || saidaAlmoco === null || volta === null) {
+    mostrarErro("Preencha todos os horários.");
+    return;
   }
 
-  function clock(total){
-
-    total = ((total % 1440) + 1440) % 1440;
-
-    return String(Math.floor(total/60)).padStart(2,'0')
-      + ':' +
-      String(total%60).padStart(2,'0');
+  if (saidaAlmoco <= inicio) {
+    mostrarErro("A saída para almoço deve ser depois da entrada.");
+    return;
   }
 
-  function duration(total){
-
-    total = Math.max(0,total);
-
-    return String(Math.floor(total/60)).padStart(2,'0')
-      + 'h' +
-      String(total%60).padStart(2,'0');
+  if (volta <= saidaAlmoco) {
+    mostrarErro("O retorno deve ser depois da saída para almoço.");
+    return;
   }
 
-  function error(message){
+  const trabalhadoAntes = saidaAlmoco - inicio;
+  const intervalo = volta - saidaAlmoco;
 
-    $('status').textContent = 'Verifique os horários';
-    $('status').style.background = '#3D202A';
-    $('status').style.color = '#FFB1BD';
-
-    $('aviso').style.display = 'block';
-    $('aviso').textContent = message;
-
-    $('mensagem').textContent =
-      'Corrija os horários informados para atualizar o resultado.';
+  if (trabalhadoAntes > JORNADA_LIMITE) {
+    mostrarErro("O limite máximo de 10 horas já foi ultrapassado.");
+    return;
   }
 
-  function calculate(){
+  const restanteNormal = JORNADA_NORMAL - trabalhadoAntes;
+  const restanteLimite = JORNADA_LIMITE - trabalhadoAntes;
 
-    const entrada = toMinutes($('entrada').value);
-    const almoco = toMinutes($('almoco').value);
-    const retorno = toMinutes($('retorno').value);
+  const fimNormal = volta + Math.max(0, restanteNormal);
+  const fimLimite = volta + Math.max(0, restanteLimite);
 
-    $('aviso').style.display = 'none';
+  const progresso = Math.min(
+    100,
+    (trabalhadoAntes / JORNADA_NORMAL) * 100
+  );
 
-    if([entrada,almoco,retorno].some(v => v === null)){
-      error('Preencha os três horários.');
-      return;
-    }
+  saidaNormal.textContent =
+    restanteNormal <= 0
+      ? "Concluída"
+      : formatarHora(fimNormal);
 
-    const antes = almoco - entrada;
-    const intervalo = retorno - almoco;
+  saidaLimite.textContent =
+    restanteLimite <= 0
+      ? "Atingido"
+      : formatarHora(fimLimite);
 
-    if(
-      antes <= 0 ||
-      intervalo <= 0 ||
-      antes > 720 ||
-      intervalo > 360
-    ){
-      error('Confira os horários. A sequência deve ser entrada, saída para almoço e retorno.');
-      return;
-    }
+  tempoAntes.textContent = formatarDuracao(trabalhadoAntes);
+  tempoAlmoco.textContent = formatarDuracao(intervalo);
 
-    const falta = JORNADA - antes;
-    const restanteLimite = LIMITE - antes;
+  falta.textContent = formatarDuracao(restanteNormal);
+  margem.textContent = formatarDuracao(
+    Math.max(0, restanteLimite - Math.max(0, restanteNormal))
+  );
 
-    const saidaNormal = retorno + Math.max(0,falta);
-    const saidaMaxima = retorno + restanteLimite;
+  percentual.textContent = progresso.toFixed(1).replace(".", ",") + "%";
+  barra.style.width = progresso + "%";
 
-    const percentual = Math.min(100,antes/JORNADA*100);
+  status.className = "status";
 
-    $('tempoAntes').textContent = duration(antes);
-
-    $('falta').textContent =
-      falta > 0 ? duration(falta) : '00h00';
-
-    $('saidaLimite').textContent = clock(saidaMaxima);
-
-    $('margem').textContent = duration(LIMITE-JORNADA);
-
-    $('barra').style.width = percentual+'%';
-
-    $('percentual').textContent =
-      percentual.toFixed(1).replace('.',',')+'%';
-
-    if(falta > 0){
-
-      $('saidaNormal').textContent = clock(saidaNormal);
-
-      $('legendaSaida').textContent =
-        'Horário previsto para completar sua jornada normal.';
-
-      $('mensagem').textContent =
-        'Após retornar do almoço, faltam '+duration(falta)+
-        ' para completar 8h24. Para não ultrapassar 10h trabalhadas, sua saída deve ocorrer até '+
-        clock(saidaMaxima)+'.';
-
-      $('status').textContent = 'Cálculo atualizado';
-
-    }else{
-
-      $('saidaNormal').textContent = 'Concluída';
-
-      $('legendaSaida').textContent =
-        'Você já completou 8h24 antes do almoço.';
-
-      $('mensagem').textContent =
-        'Sua jornada normal já foi completada antes do almoço. Para respeitar o limite de 10h efetivamente trabalhadas, sua saída deve ocorrer até '+
-        clock(saidaMaxima)+'.';
-
-      $('status').textContent = 'Jornada concluída';
-    }
-
-    $('status').style.background = '#123E35';
-    $('status').style.color = '#58F0B4';
+  if (trabalhadoAntes >= JORNADA_NORMAL) {
+    status.classList.add("ok");
+    status.textContent = "Você já completou sua jornada normal de 8h24.";
+  } else {
+    status.classList.add("ok");
+    status.textContent = "Jornada em andamento. Faltam " +
+      formatarDuracao(restanteNormal) + " para completar 8h24.";
   }
 
-  ['entrada','almoco','retorno'].forEach(id => {
+  if (trabalhadoAntes >= JORNADA_LIMITE) {
+    status.className = "status alerta";
+    status.textContent = "Você atingiu o limite máximo de 10 horas.";
+  }
+}
 
-    $(id).addEventListener('input',calculate);
-    $(id).addEventListener('change',calculate);
+// Atualização automática sempre que qualquer horário mudar.
+[entrada, almoco, retorno].forEach(campo => {
+  campo.addEventListener("input", calcular);
+  campo.addEventListener("change", calcular);
+});
 
-  });
+// Botão de cálculo manual.
+document.getElementById("recalcular").addEventListener("click", calcular);
 
-  $('recalcular').addEventListener('click',calculate);
-
-  calculate();
-
-})();
+// Cálculo inicial.
+calcular();
 </script>
 
 </body>
