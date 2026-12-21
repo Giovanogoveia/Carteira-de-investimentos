@@ -3,7 +3,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#050D19">
 <title>Minha Jornada</title>
 
@@ -16,7 +16,7 @@
   --muted: #91A8C2;
   --blue: #258BFF;
   --green: #36E6A0;
-  --amber: #FFB547;
+  --amber: #FFB000;
   --red: #FF5D70;
 }
 
@@ -27,29 +27,28 @@
 }
 
 body {
-  background:
-    radial-gradient(circle at top, #102B4A 0%, var(--bg) 55%);
+  background: radial-gradient(circle at top, #102B4A 0%, var(--bg) 55%);
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
   min-height: 100vh;
-  padding: 20px 14px;
+  padding: 16px 12px 25px;
 }
 
 .container {
   width: 100%;
-  max-width: 520px;
+  max-width: 480px;
   margin: auto;
 }
 
 header {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 20px;
 }
 
 header h1 {
-  font-size: 27px;
-  font-weight: 800;
-  margin-bottom: 7px;
+  font-size: 26px;
+  font-weight: 900;
+  margin-bottom: 6px;
 }
 
 header p {
@@ -60,19 +59,19 @@ header p {
 .painel {
   background: linear-gradient(145deg, #132943, #0C192B);
   border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 20px;
-  margin-bottom: 16px;
+  border-radius: 18px;
+  padding: 17px;
+  margin-bottom: 14px;
 }
 
 .titulo-secao {
   font-size: 15px;
   font-weight: 800;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .campo {
-  margin-bottom: 17px;
+  margin-bottom: 15px;
 }
 
 .campo:last-child {
@@ -83,17 +82,17 @@ label {
   display: block;
   font-size: 13px;
   color: var(--muted);
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 
 input[type="time"] {
   width: 100%;
-  height: 53px;
+  height: 54px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #071525;
   color: white;
-  padding: 0 14px;
+  padding: 0 12px;
   font-size: 21px;
   font-weight: 700;
   outline: none;
@@ -105,68 +104,90 @@ input[type="time"]:focus {
   box-shadow: 0 0 0 2px #258BFF30;
 }
 
+/* CARTÕES DE SAÍDA */
 .resultados {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .card-resultado {
   min-width: 0;
-  padding: 19px 8px;
-  border-radius: 17px;
+  min-height: 142px;
+  padding: 15px 7px;
+  border-radius: 16px;
   text-align: center;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .card-resultado span {
   font-size: 10px;
-  font-weight: 800;
-  line-height: 1.4;
+  font-weight: 900;
+  line-height: 1.35;
 }
 
 .card-resultado strong {
-  font-size: clamp(25px, 7vw, 36px);
+  font-size: clamp(23px, 7vw, 34px);
   font-weight: 900;
   white-space: nowrap;
 }
 
 .card-resultado small {
   font-size: 11px;
+  font-weight: 700;
 }
 
+/* SAÍDA NORMAL */
 .normal {
-  background: linear-gradient(145deg, #103D35, #102B2A);
+  background: linear-gradient(145deg, #104638, #102C2A);
   border: 1px solid var(--green);
-  color: var(--green);
+  color: #58FFC0;
 }
 
+/* LIMITE MÁXIMO - DESTAQUE */
 .limite {
-  background: linear-gradient(145deg, #49351C, #302719);
-  border: 1px solid var(--amber);
-  color: var(--amber);
+  background: linear-gradient(145deg, #FFB000, #F07800);
+  border: 2px solid #FFE2A0;
+  color: #211300;
+  box-shadow: 0 0 0 2px #FFB00035;
+}
+
+.limite span {
+  color: #302000;
+  font-size: 10px;
+}
+
+.limite strong {
+  color: #FFFFFF;
+  font-size: clamp(25px, 7.5vw, 36px);
+  text-shadow: 0 2px 3px #71380080;
+}
+
+.limite small {
+  color: #302000;
 }
 
 .info-card {
   background: #0C1B2D;
   border: 1px solid var(--line);
-  border-radius: 15px;
-  padding: 16px;
-  margin-bottom: 12px;
+  border-radius: 14px;
+  padding: 13px;
+  margin-bottom: 14px;
 }
 
 .info-linha {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  padding: 9px 0;
+  gap: 8px;
+  padding: 10px 0;
   border-bottom: 1px solid #29456370;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .info-linha:last-child {
@@ -178,15 +199,17 @@ input[type="time"]:focus {
 }
 
 .info-linha strong {
-  font-size: 14px;
+  font-size: 13px;
   text-align: right;
+  white-space: nowrap;
 }
 
 .progresso-titulo {
   display: flex;
   justify-content: space-between;
+  gap: 8px;
   font-size: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
 
 .progresso-titulo span {
@@ -211,11 +234,12 @@ input[type="time"]:focus {
 
 .status {
   padding: 13px;
-  border-radius: 12px;
+  border-radius: 11px;
   text-align: center;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  margin-top: 15px;
+  line-height: 1.5;
+  margin-top: 14px;
   background: #17283D;
   color: var(--muted);
 }
@@ -226,8 +250,8 @@ input[type="time"]:focus {
 }
 
 .status.alerta {
-  background: #382B19;
-  color: var(--amber);
+  background: #49330D;
+  color: #FFD36B;
 }
 
 .status.erro {
@@ -237,15 +261,15 @@ input[type="time"]:focus {
 
 .botao {
   width: 100%;
-  height: 52px;
+  min-height: 52px;
   background: linear-gradient(135deg, #258BFF, #1265D5);
   border: none;
-  border-radius: 13px;
+  border-radius: 12px;
   color: white;
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 900;
   cursor: pointer;
-  margin-top: 17px;
+  margin-top: 16px;
 }
 
 .botao:active {
@@ -256,21 +280,43 @@ input[type="time"]:focus {
   text-align: center;
   color: var(--muted);
   font-size: 11px;
-  margin-top: 20px;
-  line-height: 1.6;
+  margin-top: 18px;
+  line-height: 1.7;
 }
 
-@media (max-width: 350px) {
+/* AJUSTES PARA TELAS PEQUENAS */
+@media (max-width: 360px) {
+  body {
+    padding: 12px 8px 20px;
+  }
+
+  header h1 {
+    font-size: 23px;
+  }
+
   .painel {
-    padding: 15px;
+    padding: 13px;
+  }
+
+  .resultados {
+    gap: 7px;
   }
 
   .card-resultado {
-    padding: 15px 5px;
+    min-height: 130px;
+    padding: 12px 4px;
   }
 
   .card-resultado span {
     font-size: 9px;
+  }
+
+  .card-resultado strong {
+    font-size: 23px;
+  }
+
+  .card-resultado small {
+    font-size: 10px;
   }
 }
 </style>
@@ -305,7 +351,7 @@ input[type="time"]:focus {
     </div>
 
     <button class="botao" id="recalcular" type="button">
-      CALCULAR JORNADA
+      ATUALIZAR JORNADA
     </button>
 
   </section>
@@ -319,7 +365,7 @@ input[type="time"]:focus {
     </div>
 
     <div class="card-resultado limite">
-      <span>LIMITE MÁXIMO DE SAÍDA</span>
+      <span>⚠ LIMITE MÁXIMO DE SAÍDA</span>
       <strong id="saidaLimite">18:00</strong>
       <small>Máximo de 10 horas</small>
     </div>
@@ -372,7 +418,7 @@ input[type="time"]:focus {
   <div class="rodape">
     Jornada normal: 8h24 de trabalho efetivo.<br>
     Limite máximo: 10h de trabalho efetivo.<br>
-    O intervalo de almoço não é contabilizado.
+    Intervalo de almoço não contabilizado.
   </div>
 
 </div>
@@ -493,38 +539,42 @@ function calcular() {
   tempoAlmoco.textContent = formatarDuracao(intervalo);
 
   falta.textContent = formatarDuracao(restanteNormal);
+
   margem.textContent = formatarDuracao(
     Math.max(0, restanteLimite - Math.max(0, restanteNormal))
   );
 
-  percentual.textContent = progresso.toFixed(1).replace(".", ",") + "%";
+  percentual.textContent =
+    progresso.toFixed(1).replace(".", ",") + "%";
+
   barra.style.width = progresso + "%";
 
   status.className = "status";
 
-  if (trabalhadoAntes >= JORNADA_NORMAL) {
+  if (trabalhadoAntes >= JORNADA_LIMITE) {
+    status.classList.add("alerta");
+    status.textContent = "Você atingiu o limite máximo de 10 horas.";
+  } else if (trabalhadoAntes >= JORNADA_NORMAL) {
     status.classList.add("ok");
     status.textContent = "Você já completou sua jornada normal de 8h24.";
   } else {
     status.classList.add("ok");
-    status.textContent = "Jornada em andamento. Faltam " +
-      formatarDuracao(restanteNormal) + " para completar 8h24.";
-  }
-
-  if (trabalhadoAntes >= JORNADA_LIMITE) {
-    status.className = "status alerta";
-    status.textContent = "Você atingiu o limite máximo de 10 horas.";
+    status.textContent =
+      "Jornada em andamento. Faltam " +
+      formatarDuracao(restanteNormal) +
+      " para completar 8h24.";
   }
 }
 
-// Atualização automática sempre que qualquer horário mudar.
+// Atualização automática ao alterar qualquer horário.
 [entrada, almoco, retorno].forEach(campo => {
   campo.addEventListener("input", calcular);
   campo.addEventListener("change", calcular);
 });
 
-// Botão de cálculo manual.
-document.getElementById("recalcular").addEventListener("click", calcular);
+// Botão de atualização manual.
+document.getElementById("recalcular")
+  .addEventListener("click", calcular);
 
 // Cálculo inicial.
 calcular();
