@@ -96,7 +96,7 @@ header p {
   color:var(--blue);
 }
 
-/* CARTÕES DE SAÍDA */
+/* RESULTADOS */
 
 .resultados {
   display:grid;
@@ -163,7 +163,7 @@ header p {
   color:white;
 }
 
-/* CAMPOS DE HORÁRIOS */
+/* HORÁRIOS */
 
 .campos-horarios {
   display:grid;
@@ -184,13 +184,6 @@ label {
   margin-bottom:8px;
   line-height:1.3;
   min-height:29px;
-}
-
-label svg {
-  width:16px;
-  height:16px;
-  flex-shrink:0;
-  color:var(--blue);
 }
 
 .horario {
@@ -333,8 +326,6 @@ label svg {
   line-height:1.7;
 }
 
-/* AJUSTES PARA CELULARES ESTREITOS */
-
 @media(max-width:350px) {
   body {
     padding:12px 8px 20px;
@@ -393,12 +384,9 @@ label svg {
       <path d="M12 7v5l3 2"/>
     </svg>
   </div>
-
   <h1>Minha Jornada</h1>
   <p>Controle diário da sua jornada de trabalho</p>
 </header>
-
-<!-- RESULTADOS NO TOPO -->
 
 <div class="resultados" aria-live="polite">
 
@@ -408,7 +396,6 @@ label svg {
       <path d="M12 7v5l3 2"/>
       <path d="m8 16 2 2 5-5"/>
     </svg>
-
     <span>SAÍDA PARA COMPLETAR</span>
     <strong id="saidaNormal">16:24</strong>
     <small>Jornada de 8h24</small>
@@ -419,15 +406,12 @@ label svg {
       <path d="M12 3 2.8 19h18.4L12 3Z"/>
       <path d="M12 9v5M12 17h.01"/>
     </svg>
-
     <span>LIMITE MÁXIMO DE SAÍDA</span>
     <strong id="saidaLimite">18:00</strong>
     <small>Máximo de 10 horas</small>
   </div>
 
 </div>
-
-<!-- HORÁRIOS DE TRABALHO -->
 
 <section class="painel">
 
@@ -468,12 +452,10 @@ label svg {
   </div>
 
   <div class="dica">
-    Digite somente os números. Exemplo: 0730 = 07:30.
+    Digite os quatro números de cada horário. Exemplo: 0730 = 07:30.
   </div>
 
 </section>
-
-<!-- RESUMO DA JORNADA -->
 
 <section class="painel">
 
@@ -562,6 +544,8 @@ const entrada = document.getElementById("entrada");
 const almoco = document.getElementById("almoco");
 const retorno = document.getElementById("retorno");
 
+const campos = [entrada, almoco, retorno];
+
 const saidaNormal = document.getElementById("saidaNormal");
 const saidaLimite = document.getElementById("saidaLimite");
 
@@ -574,28 +558,54 @@ const percentual = document.getElementById("percentual");
 const barra = document.getElementById("barra");
 const status = document.getElementById("status");
 
-/* FORMATAÇÃO AUTOMÁTICA DOS HORÁRIOS */
+let avancandoAutomaticamente = false;
 
-function formatarDigitacao(campo) {
-  const numeros = campo.value.replace(/\D/g, "").slice(0, 4);
+/* MÁSCARA E AVANÇO AUTOMÁTICO */
 
-  if (numeros.length >= 3) {
-    campo.value = numeros.slice(0, 2) + ":" + numeros.slice(2);
-  } else {
-    campo.value = numeros;
-  }
+campos.forEach((campo, indice) => {
 
-  calcular();
-}
+  campo.addEventListener("focus", () => {
+    campo.select();
+  });
 
-[entrada, almoco, retorno].forEach(campo => {
-  campo.addEventListener("input", () => formatarDigitacao(campo));
+  campo.addEventListener("input", () => {
+
+    const numeros = campo.value.replace(/\D/g, "").slice(0, 4);
+
+    if (numeros.length >= 3) {
+      campo.value = numeros.slice(0, 2) + ":" + numeros.slice(2);
+    } else {
+      campo.value = numeros;
+    }
+
+    calcular();
+
+    if (numeros.length === 4 && !avancandoAutomaticamente) {
+
+      avancandoAutomaticamente = true;
+
+      campo.blur();
+
+      if (indice < campos.length - 1) {
+        setTimeout(() => {
+          campos[indice + 1].focus();
+          avancandoAutomaticamente = false;
+        }, 100);
+      } else {
+        setTimeout(() => {
+          avancandoAutomaticamente = false;
+        }, 100);
+      }
+    }
+  });
+
   campo.addEventListener("change", calcular);
 });
 
 /* CONVERSÃO DE HORÁRIO */
 
 function converterMinutos(horario) {
+
   if (!/^\d{2}:\d{2}$/.test(horario)) return null;
 
   const partes = horario.split(":");
@@ -607,9 +617,10 @@ function converterMinutos(horario) {
   return horas * 60 + minutos;
 }
 
-/* FORMATAÇÃO DOS RESULTADOS */
+/* FORMATAÇÃO */
 
 function formatarHora(minutos) {
+
   minutos = ((minutos % 1440) + 1440) % 1440;
 
   const horas = Math.floor(minutos / 60);
@@ -620,6 +631,7 @@ function formatarHora(minutos) {
 }
 
 function formatarDuracao(minutos) {
+
   minutos = Math.max(0, minutos);
 
   const horas = Math.floor(minutos / 60);
@@ -629,9 +641,10 @@ function formatarDuracao(minutos) {
          String(mins).padStart(2, "0");
 }
 
-/* TRATAMENTO DE ERROS */
+/* ERROS */
 
 function mostrarErro(mensagem) {
+
   saidaNormal.textContent = "--:--";
   saidaLimite.textContent = "--:--";
 
@@ -647,9 +660,10 @@ function mostrarErro(mensagem) {
   status.textContent = mensagem;
 }
 
-/* CÁLCULO AUTOMÁTICO */
+/* CÁLCULO DA JORNADA */
 
 function calcular() {
+
   const inicio = converterMinutos(entrada.value);
   const saidaAlmoco = converterMinutos(almoco.value);
   const volta = converterMinutos(retorno.value);
@@ -714,9 +728,11 @@ function calcular() {
   if (trabalhadoAntes >= JORNADA_LIMITE) {
     status.classList.add("alerta");
     status.textContent = "Você atingiu o limite máximo de 10 horas.";
+
   } else if (trabalhadoAntes >= JORNADA_NORMAL) {
     status.classList.add("ok");
     status.textContent = "Você já completou sua jornada normal de 8h24.";
+
   } else {
     status.classList.add("ok");
     status.textContent =
@@ -725,6 +741,8 @@ function calcular() {
       " para completar 8h24.";
   }
 }
+
+/* CÁLCULO INICIAL */
 
 calcular();
 </script>
