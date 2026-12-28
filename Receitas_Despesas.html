@@ -247,7 +247,7 @@ const money=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'B
 const monthKey=m=>`${selectedYear}-${String(m+1).padStart(2,'0')}-01`;
 let state={cards:[],months:Array.from({length:12},blankMonth)},currentMonth=0,editingCard=null,currentUser=null,busy=false;
 let connectPromise=null,syncPromise=null,connectedUserId=null;
-function blankMonth(){return {id:null,salaryPlan:10000,paymentDay:'',thirteenthSalary:0,vacationAmount:0,cardBudget:5000,otherPlan:0,expenses:[]}}
+function blankMonth(){return {id:null,salaryPlan:0,paymentDay:'',thirteenthSalary:0,vacationAmount:0,cardBudget:5000,otherPlan:0,expenses:[]}}
 function val(id){return document.getElementById(id).value}
 function num(id){return Math.max(0,Number(val(id)||0))}
 function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
