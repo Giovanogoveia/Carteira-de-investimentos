@@ -61,57 +61,70 @@ body{background:radial-gradient(ellipse at 12% -12%,#12414a 0,transparent 36%),r
 @media(max-width:390px){.cards{grid-template-columns:1fr 1fr}.metric strong{font-size:16px}.brand h1{font-size:15px}.planning-head{flex-direction:column}.planning-head .month-control{max-width:100%}}
 
 
-.year-filter-label{color:var(--muted);font-size:13px;font-weight:700}.year-filter{min-width:104px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font-weight:700;outline:none}.year-filter:focus{border-color:var(--blue);box-shadow:0 0 0 3px #69a7ff22}
-@media(max-width:640px){.top-actions{flex-wrap:wrap}.year-filter-label{margin-left:auto}}
+/* Navegação integrada entre os aplicativos */
+.side-apps{margin-top:22px;padding-top:16px;border-top:1px solid #1d3542}
+.side-apps-label{margin-bottom:8px}
+.side-apps .side-link{margin:2px 0}
+.app-shortcut-icon{width:15px;text-align:center;color:#52d6c2;font-size:14px}
+.app-frame-shell{position:fixed;top:0;right:0;bottom:0;left:190px;z-index:2;background:var(--bg);display:flex;flex-direction:column;min-width:0}
+.app-frame-shell[hidden]{display:none}
+.app-frame-topbar{height:48px;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 16px;background:#0b1c27;border-bottom:1px solid #1e3b48;color:var(--text);font-size:12px;font-weight:750}
+.app-frame-topbar .btn{padding:7px 11px}
+#appFrame{display:block;width:100%;height:calc(100% - 48px);border:0;background:#07131b}
+@media(max-width:700px){
+  .app-frame-shell{left:0;bottom:112px}
+  .app-frame-topbar{height:44px;min-height:44px;padding:5px 10px}
+  #appFrame{height:calc(100% - 44px)}
+  .side-apps{margin-top:16px}
+}
+
+/* Menu inferior fixo para dispositivos móveis */
+.mobile-menu{display:none}
+@media(max-width:700px){
+  body{padding-bottom:112px}
+  .mobile-menu{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:3px;padding:6px 5px calc(6px + env(safe-area-inset-bottom));background:rgba(11,20,34,.97);border-top:1px solid #263b52;backdrop-filter:blur(14px);box-shadow:0 -8px 24px #0005}
+  .mobile-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:5px 1px;border-radius:10px;text-decoration:none;color:#8496af;font-size:9px;font-weight:650;line-height:1.2}
+  .mobile-link .mobile-icon{font-size:18px;line-height:1.2}
+  .mobile-link.active{color:#52d6aa;background:#15313a}
+  .app{padding-bottom:20px}.mobile-menu{min-height:102px}
+}
+
+
+.year-filter{display:flex;align-items:center;gap:9px;background:linear-gradient(145deg,#142137,#0f1929);border:1px solid var(--line);border-radius:13px;padding:8px 12px;min-width:190px}
+.year-filter label{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+.year-filter select{width:100%;background:#0b1422;border:1px solid #2a3a53;border-radius:9px;padding:8px 10px;color:var(--text);outline:none;font-weight:700}
+.year-filter option{background:#101a2b}
+@media(max-width:560px){.year-filter{width:100%;min-width:0}.hero{width:100%}}
 </style>
 </head>
 <body>
 <aside class="sidebar">
-  <div class="side-brand">
-    <span class="side-mark">✦</span>
-    <span>FINANCE<span class="side-accent">FLOW</span></span>
-  </div>
-
+  <div class="side-brand"><span class="side-mark">✦</span><span>FINANCE<span class="side-accent">FLOW</span></span></div>
   <div class="side-label">MENU PRINCIPAL</div>
-
   <a class="side-link active" href="#overview">▦ <span>Dashboard</span></a>
   <a class="side-link" href="#planning">↗ <span>Receitas</span></a>
   <a class="side-link" href="#cards">▣ <span>Cartões</span></a>
   <a class="side-link" href="#expenses">⇢ <span>Despesas</span></a>
   <a class="side-link" href="#annual">▥ <span>Relatórios</span></a>
-
-  <div class="side-label">MEUS APLICATIVOS</div>
-
-  <a class="side-link"
-     href="https://giovanogoveia.github.io/Carteira-de-investimentos/teste.html"
-     target="_blank" rel="noopener noreferrer">
-    📈 <span>Minha Carteira</span>
-  </a>
-
-  <a class="side-link"
-     href="https://giovanogoveia.github.io/Carteira-de-investimentos/Fiis_Dy.html"
-     target="_blank" rel="noopener noreferrer">
-    💰 <span>FIIs DY</span>
-  </a>
-
-  <a class="side-link"
-     href="COLOQUE_AQUI_O_LINK_DO_IRRF"
-     target="_blank" rel="noopener noreferrer">
-    📄 <span>Meu IRRF</span>
-  </a>
-
-  <div class="side-bottom">
-    <span class="side-label">CONTROLE</span>
-    <div class="side-user">
-      <span class="user-avatar">G</span>
-      <span>
-        <b>Meu Financeiro</b>
-        <small id="sidebarYearLabel">Planejamento 2027</small>
-      </span>
-    </div>
+  <div class="side-apps">
+    <div class="side-label side-apps-label">MEUS APLICATIVOS</div>
+    <a class="side-link app-shortcut" href="#app-carteira" data-app="carteira"><span class="app-shortcut-icon">◈</span><span>Minha Carteira</span></a>
+    <a class="side-link app-shortcut" href="#app-fiis" data-app="fiis"><span class="app-shortcut-icon">▥</span><span>FIIs DY</span></a>
+    <a class="side-link app-shortcut" href="#app-irrf" data-app="irrf"><span class="app-shortcut-icon">▤</span><span>Meu IRRF</span></a>
   </div>
+  <div class="side-bottom"><span class="side-label">CONTROLE</span><div class="side-user"><span class="user-avatar">G</span><span><b>Meu Financeiro</b><small>Planejamento <span id="sidebarYear">2027</span></small></span></div></div>
 </aside>
-<div class="app">
+<nav class="mobile-menu" aria-label="Navegação principal">
+  <a class="mobile-link active" href="#overview"><span class="mobile-icon">▦</span><span>Início</span></a>
+  <a class="mobile-link" href="#planning"><span class="mobile-icon">↗</span><span>Receitas</span></a>
+  <a class="mobile-link" href="#cards"><span class="mobile-icon">▣</span><span>Cartões</span></a>
+  <a class="mobile-link" href="#expenses"><span class="mobile-icon">⇢</span><span>Despesas</span></a>
+  <a class="mobile-link" href="#annual"><span class="mobile-icon">▥</span><span>Relatórios</span></a>
+  <a class="mobile-link mobile-app-shortcut" href="#app-carteira" data-app="carteira"><span class="mobile-icon">◈</span><span>Carteira</span></a>
+  <a class="mobile-link mobile-app-shortcut" href="#app-fiis" data-app="fiis"><span class="mobile-icon">▥</span><span>FIIs DY</span></a>
+  <a class="mobile-link mobile-app-shortcut" href="#app-irrf" data-app="irrf"><span class="mobile-icon">▤</span><span>Meu IRRF</span></a>
+</nav>
+<div class="app" id="financeHome">
   <section class="connection-panel" aria-label="Conexão com Supabase">
     <div class="connection-left"><b>☁ Banco de dados Supabase</b><small id="connectionDetail">Entre com seu e-mail para sincronizar seus dados na nuvem.</small><div class="connection-status" id="connectionStatus">● Desconectado</div></div>
     <div class="connection-controls" id="authControls">
@@ -124,23 +137,24 @@ body{background:radial-gradient(ellipse at 12% -12%,#12414a 0,transparent 36%),r
   </section>
   <header class="top" id="overview">
     <div class="brand"><div class="logo">✦</div><div><h1>Meu Financeiro</h1><p>Organização simples. Decisões melhores.</p></div></div>
-    <div class="top-actions"><span class="pill">● Controle pessoal</span><label class="year-filter-label" for="yearSelect">Ano</label><select id="yearSelect" class="year-filter" aria-label="Selecionar ano"></select><button class="btn btn-quiet" id="exportBtn">Exportar dados</button></div>
+    <div class="top-actions"><span class="pill">● Controle pessoal</span><button class="btn btn-quiet" id="exportBtn">Exportar dados</button></div>
   </header>
 
   <section class="hero">
-    <div><h2>Visão geral</h2><p class="sub">Acompanhe seu salário, cartões e saldo de <span id="activeYearLabel">2027</span>.</p></div>
+    <div><h2>Visão geral</h2><p class="sub">Acompanhe seu salário, cartões e saldo mês a mês.</p></div>
+    <div class="year-filter"><label for="yearSelect">Consultar ano</label><select id="yearSelect" aria-label="Selecionar ano financeiro"></select></div>
   </section>
 
   <section class="cards">
-    <article class="metric" style="--glow:#35d39a"><div class="metric-head"><span>Receitas do ano</span><span class="metric-icon">↗</span></div><strong class="green" id="salaryMetric">R$ 10.000,00</strong><small id="salaryHint">Salários + 13º + férias</small></article>
-    <article class="metric" style="--glow:#ff7185"><div class="metric-head"><span>Total dos cartões no ano</span><span class="metric-icon">▣</span></div><strong class="red" id="cardsMetric">R$ 5.000,00</strong><small id="cardsHint">Soma de todos os cartões, de janeiro a dezembro</small></article>
+    <article class="metric" style="--glow:#35d39a"><div class="metric-head"><span>Receitas do ano</span><span class="metric-icon">↗</span></div><strong class="green" id="salaryMetric">R$ 0,00</strong><small id="salaryHint">Salários + 13º + férias</small></article>
+    <article class="metric" style="--glow:#ff7185"><div class="metric-head"><span>Total dos cartões no ano</span><span class="metric-icon">▣</span></div><strong class="red" id="cardsMetric">R$ 0,00</strong><small id="cardsHint">Soma de todos os cartões, de janeiro a dezembro</small></article>
     <article class="metric" style="--glow:#69a7ff"><div class="metric-head"><span>Outras despesas no ano</span><span class="metric-icon">⇢</span></div><strong class="blue" id="otherMetric">R$ 0,00</strong><small>Soma anual das despesas fora dos cartões</small></article>
-    <article class="metric" style="--glow:#f5c46a"><div class="metric-head"><span>Saldo anual</span><span class="metric-icon">◈</span></div><strong class="green" id="balanceMetric">R$ 5.000,00</strong><small id="balanceHint">Salários do ano menos todas as despesas</small></article>
+    <article class="metric" style="--glow:#f5c46a"><div class="metric-head"><span>Saldo anual</span><span class="metric-icon">◈</span></div><strong class="green" id="balanceMetric">R$ 0,00</strong><small id="balanceHint">Salários do ano menos todas as despesas</small></article>
   </section>
 
   <section class="overview-grid">
     <article class="panel income-panel">
-      <div class="panel-head"><div><h2>Receitas x despesas</h2><p>Salários do ano selecionado e despesas pela data da compra</p></div><span class="tag">Ano selecionado / compras</span></div>
+      <div class="panel-head"><div><h2>Receitas x despesas</h2><p>Receitas do ano selecionado e despesas do ano de compra correspondente</p></div><span class="tag" id="chartYearTag">2027</span></div>
       <div class="chart-legend"><span><i class="legend-income"></i> Receitas</span><span><i class="legend-expense"></i> Despesas</span></div>
       <div class="line-chart">
         <div class="chart-y"><span>10 mil</span><span>7,5 mil</span><span>5 mil</span><span>2,5 mil</span><span>0</span></div>
@@ -150,15 +164,15 @@ body{background:radial-gradient(ellipse at 12% -12%,#12414a 0,transparent 36%),r
     </article>
     <article class="panel account-panel">
       <div class="panel-head"><div><h2>Resumo financeiro</h2><p>Receitas e despesas consideradas no mês</p></div></div>
-      <div class="account-row"><span class="account-icon income-icon">↗</span><span><b>Salário</b><small>Receita mensal</small></span><strong class="green" id="summarySalary">R$ 10.000</strong></div>
-      <div class="account-row"><span class="account-icon expense-icon">▣</span><span><b>Cartões</b><small>Todos os cartões</small></span><strong class="red" id="summaryCards">R$ 5.000</strong></div>
+      <div class="account-row"><span class="account-icon income-icon">↗</span><span><b>Salário</b><small>Receita mensal</small></span><strong class="green" id="summarySalary">R$ 0,00</strong></div>
+      <div class="account-row"><span class="account-icon expense-icon">▣</span><span><b>Cartões</b><small>Todos os cartões</small></span><strong class="red" id="summaryCards">R$ 0,00</strong></div>
       <div class="account-row"><span class="account-icon other-icon">⇢</span><span><b>Outras despesas</b><small>Fora dos cartões</small></span><strong id="summaryOther">R$ 0</strong></div>
-      <div class="account-total"><span>Saldo previsto</span><strong class="green" id="summaryBalance">R$ 5.000</strong></div>
+      <div class="account-total"><span>Saldo previsto</span><strong class="green" id="summaryBalance">R$ 0,00</strong></div>
     </article>
   </section>
   <div class="grid-main">
     <div>
-      <section class="panel">
+      <section class="panel" id="planning">
         <div class="panel-head planning-head"><div><h2>Planejamento do mês</h2><p>Salário, dia de pagamento e rendimentos adicionais para consulta.</p></div>
           <div class="month-control"><button id="prevMonth" aria-label="Mês anterior">‹</button><select id="monthSelect" aria-label="Selecionar mês"></select><button id="nextMonth" aria-label="Próximo mês">›</button></div>
         </div>
@@ -172,7 +186,7 @@ body{background:radial-gradient(ellipse at 12% -12%,#12414a 0,transparent 36%),r
         <p class="note">13º e férias são informativos: entram na receita total e no saldo, mas não alteram o gráfico mensal de salário.</p>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="cards">
         <div class="panel-head"><div><h2>Cartões de crédito</h2><p>Cadastre vários cartões. O relatório mensal soma todos automaticamente.</p></div><button class="btn btn-primary" id="addCardBtn">＋ Novo cartão</button></div>
         <div id="cardForm" class="hidden">
           <div class="form-grid">
@@ -187,7 +201,7 @@ body{background:radial-gradient(ellipse at 12% -12%,#12414a 0,transparent 36%),r
         <div class="progress-wrap"><div class="progress-meta"><span>Total consolidado dos cartões</span><strong id="cardTotalLabel">R$ 0,00</strong></div><div class="progress"><span id="cardTotalBar"></span></div></div>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="expenses">
         <div class="panel-head"><div><h2>Lançar despesa</h2><p>Registre uma compra e associe ao cartão ou a outra despesa.</p></div></div>
         <div class="form-grid">
           <div class="field"><label>Descrição</label><input id="expenseDesc" placeholder="Ex.: supermercado"></div>
@@ -202,20 +216,20 @@ body{background:radial-gradient(ellipse at 12% -12%,#12414a 0,transparent 36%),r
     </div>
 
     <div>
-      <section class="panel">
+      <section class="panel" id="annual">
         <div class="panel-head"><div><h2>Despesas por mês</h2><p>Total efetivamente lançado em cada mês, incluindo cartões e outras despesas.</p></div></div>
         <div class="chart" id="yearChart"></div>
-        <div class="progress-wrap"><div class="progress-meta"><span>Salário planejado no ano</span><strong id="annualSalaryTotal">R$ 120.000,00</strong></div><div class="progress"><span style="width:100%"></span></div></div>
-        <div class="progress-wrap"><div class="progress-meta"><span>Cartões planejados no ano</span><strong id="annualCardsTotal">R$ 60.000,00</strong></div><div class="progress"><span style="width:50%;background:linear-gradient(90deg,#ff7185,#f5a16a)"></span></div></div>
-        <p class="note">Base inicial: salário de R$ 10.000,00 e orçamento total de cartões de R$ 5.000,00 por mês. Você pode ajustar cada mês.</p>
+        <div class="progress-wrap"><div class="progress-meta"><span>Receitas planejadas no ano</span><strong id="annualSalaryTotal">R$ 0,00</strong></div><div class="progress"><span id="annualSalaryBar"></span></div></div>
+        <div class="progress-wrap"><div class="progress-meta"><span>Despesas nos cartões no ano</span><strong id="annualCardsTotal">R$ 0,00</strong></div><div class="progress"><span id="annualCardsBar" style="background:linear-gradient(90deg,#ff7185,#f5a16a)"></span></div></div>
+        <p class="note">Os totais consideram somente os valores cadastrados no Supabase. Meses sem planejamento começam zerados.</p>
       </section>
       <section class="panel">
         <div class="panel-head"><div><h2>Relatório consolidado</h2><p>Todos os cartões aparecem somados aqui.</p></div></div>
         <div class="table-wrap"><table><tbody>
-          <tr><td>Receitas consideradas</td><td class="right" id="reportSalary">R$ 10.000,00</td></tr>
-          <tr><td>Cartões (todos)</td><td class="right red" id="reportCards">R$ 5.000,00</td></tr>
+          <tr><td>Receitas consideradas</td><td class="right" id="reportSalary">R$ 0,00</td></tr>
+          <tr><td>Cartões (todos)</td><td class="right red" id="reportCards">R$ 0,00</td></tr>
           <tr><td>Outras despesas</td><td class="right" id="reportOther">R$ 0,00</td></tr>
-          <tr><td><strong>Saldo do mês</strong></td><td class="right green" id="reportBalance"><strong>R$ 5.000,00</strong></td></tr>
+          <tr><td><strong>Saldo do mês</strong></td><td class="right green" id="reportBalance"><strong>R$ 0,00</strong></td></tr>
         </tbody></table></div>
       </section>
     </div>
@@ -223,7 +237,7 @@ body{background:radial-gradient(ellipse at 12% -12%,#12414a 0,transparent 36%),r
 
   <section class="ledger-section">
     <div class="ledger-heading">
-      <div><h2>Todas as despesas</h2><p id="expenseMonthLabel">Compras de janeiro a dezembro do ano selecionado</p></div>
+      <div><h2>Todas as despesas</h2><p id="expenseMonthLabel">Compras de janeiro a dezembro de 2027</p></div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <select id="expenseCardFilter" aria-label="Filtrar despesas por cartão" style="background:#0b1422;border:1px solid #2a3a53;border-radius:10px;padding:9px 11px;color:var(--text)">
           <option value="all">Todos os lançamentos</option><option value="other">Outras despesas</option>
@@ -234,34 +248,37 @@ body{background:radial-gradient(ellipse at 12% -12%,#12414a 0,transparent 36%),r
     <div class="table-wrap expense-table-wrap"><table class="expense-table"><thead><tr><th>Descrição</th><th>Categoria</th><th>Cartão / Tipo</th><th>Data</th><th class="right">Valor</th><th class="right">Ação</th></tr></thead><tbody id="expenseTableBody"><tr><td colspan="6" class="empty">Nenhuma despesa lançada neste mês.</td></tr></tbody><tfoot><tr><td colspan="4"><strong>Total do mês</strong></td><td class="right" id="expenseMonthTotal"><strong>R$ 0,00</strong></td><td></td></tr></tfoot></table></div>
   </section>
 
-  <footer class="footer"><span>MEU FINANCEIRO · CONTROLE ANUAL</span><span>Dados sincronizados com Supabase após entrar na sua conta.</span></footer>
+  <footer class="footer"><span>MEU FINANCEIRO · CONTROLE <span id="footerYear">2027</span></span><span>Dados sincronizados com Supabase após entrar na sua conta.</span></footer>
 </div>
+<section id="appFrameShell" class="app-frame-shell" aria-label="Aplicativo selecionado" hidden>
+  <div class="app-frame-topbar">
+    <span id="appFrameTitle">Aplicativo</span>
+    <button type="button" id="backToFinance" class="btn btn-quiet">← Voltar ao FinanceFlow</button>
+  </div>
+  <iframe id="appFrame" title="Aplicativo integrado" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</section>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL='https://pajxqphtoaufldptaldh.supabase.co';
 const SUPABASE_KEY='sb_publishable_kyymk01GtvAVJvWCQRJu0Q_WW8RBsKR';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let selectedYear=2027; const purchaseYear=()=>selectedYear===2027?2026:selectedYear; const MONTHS=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+let YEAR=2027, PURCHASE_YEAR=2027;
+const MONTHS=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const money=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const monthKey=m=>`${selectedYear}-${String(m+1).padStart(2,'0')}-01`;
+const monthKey=m=>`${YEAR}-${String(m+1).padStart(2,'0')}-01`;
 let state={cards:[],months:Array.from({length:12},blankMonth)},currentMonth=0,editingCard=null,currentUser=null,busy=false;
 let connectPromise=null,syncPromise=null,connectedUserId=null;
-function blankMonth(){return {id:null,salaryPlan:0,paymentDay:'',thirteenthSalary:0,vacationAmount:0,cardBudget:5000,otherPlan:0,expenses:[]}}
+function blankMonth(){return {id:null,salaryPlan:0,paymentDay:'',thirteenthSalary:0,vacationAmount:0,cardBudget:0,otherPlan:0,expenses:[]}}
 function val(id){return document.getElementById(id).value}
 function num(id){return Math.max(0,Number(val(id)||0))}
 function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 function setStatus(msg,ok=false){let el=document.getElementById('connectionStatus');el.textContent=(ok?'● ':'● ')+msg;el.style.color=ok?'var(--green)':'var(--amber)'}
 function setBusy(v){busy=v;['loginBtn','signupBtn','syncBtn','saveMonth','saveCard','addExpense'].forEach(id=>{let el=document.getElementById(id);if(el)el.disabled=v})}
 function init(){
- const yearSel=document.getElementById('yearSelect');
- const firstYear=2026,lastYear=Math.max(2035,new Date().getFullYear()+10);
- for(let y=firstYear;y<=lastYear;y++){let o=document.createElement('option');o.value=y;o.textContent=y;yearSel.append(o)}
- yearSel.value=String(selectedYear);
- yearSel.addEventListener('change',async()=>{selectedYear=Number(yearSel.value);currentMonth=0;updateMonthOptions();document.getElementById('expenseDate').value=`${purchaseYear()}-01-01`;render();if(currentUser)await loadCloudData();});
- updateMonthOptions();
- document.getElementById('expenseDate').value=`${purchaseYear()}-01-01`;
- const sel=document.getElementById('monthSelect');
+ const yearSel=document.getElementById('yearSelect');for(let y=2026;y<=2035;y++){let o=document.createElement('option');o.value=y;o.textContent=y;yearSel.append(o)}yearSel.value=String(YEAR);yearSel.addEventListener('change',changeYear);
+ const sel=document.getElementById('monthSelect');populateMonthSelect();sel.value='0';
+ document.getElementById('expenseDate').value=`${PURCHASE_YEAR}-01-01`;
  sel.addEventListener('change',()=>{currentMonth=Number(sel.value);render()});
  document.getElementById('prevMonth').onclick=()=>changeMonth(-1);document.getElementById('nextMonth').onclick=()=>changeMonth(1);
  document.getElementById('saveMonth').onclick=saveMonth;document.getElementById('addCardBtn').onclick=()=>showCardForm();
@@ -270,14 +287,6 @@ function init(){
  document.getElementById('addExpense').onclick=addExpense;document.getElementById('exportBtn').onclick=exportData;document.getElementById('expenseCardFilter').addEventListener('change',renderExpenseTable);
  document.getElementById('loginBtn').onclick=login;document.getElementById('signupBtn').onclick=signup;document.getElementById('logoutBtn').onclick=logout;document.getElementById('syncBtn').onclick=loadCloudData;
  render(); restoreSession();
-}
-function updateMonthOptions(){
- const sel=document.getElementById('monthSelect');if(!sel)return;
- sel.innerHTML='';MONTHS.forEach((m,i)=>{let o=document.createElement('option');o.value=i;o.textContent=m+' / '+selectedYear;sel.append(o)});
- sel.value=String(currentMonth);
- const subtitle=document.querySelector('.side-user small');if(subtitle)subtitle.textContent='Planejamento '+selectedYear; const sideYear=document.getElementById('sidebarYearLabel');if(sideYear)sideYear.textContent='Planejamento '+selectedYear;
- const activeYear=document.getElementById('activeYearLabel');if(activeYear)activeYear.textContent=selectedYear;
- const chartLegend=document.querySelector('.chart-legend');if(chartLegend){const spans=chartLegend.querySelectorAll('span');if(spans[0])spans[0].lastChild.textContent=' Receitas '+selectedYear;if(spans[1])spans[1].lastChild.textContent=' Despesas '+purchaseYear();}
 }
 async function restoreSession(){
  try{
@@ -328,9 +337,9 @@ async function loadCloudData(){
    // A leitura não depende da RPC de inicialização. Se a função SQL não existir ou
    // estiver sem permissão, ela não deve bloquear a sincronização das três tabelas.
    const [monthsRes,cardsRes,expensesRes]=await Promise.all([
-    supabaseClient.from('finance_months').select('*').eq('user_id',userId).gte('competence',`${selectedYear}-01-01`).lt('competence',`${selectedYear+1}-01-01`).order('competence'),
+    supabaseClient.from('finance_months').select('*').eq('user_id',userId).gte('competence',`${YEAR}-01-01`).lt('competence',`${YEAR+1}-01-01`).order('competence'),
     supabaseClient.from('finance_cards').select('*').eq('user_id',userId).eq('active',true).order('created_at'),
-    supabaseClient.from('finance_expenses').select('*').eq('user_id',userId).gte('competence',`${selectedYear}-01-01`).lt('competence',`${selectedYear+1}-01-01`).order('purchase_date',{ascending:true})
+    supabaseClient.from('finance_expenses').select('*').eq('user_id',userId).gte('purchase_date',`${PURCHASE_YEAR}-01-01`).lt('purchase_date',`${PURCHASE_YEAR+1}-01-01`)
    ]);
    const checks=[['planejamento mensal',monthsRes],['cartões',cardsRes],['despesas',expensesRes]];
    for(const [label,res] of checks){if(res.error)throw new Error('Falha ao consultar '+label+': '+res.error.message+' (código '+(res.error.code||'não informado')+').');}
@@ -341,12 +350,12 @@ async function loadCloudData(){
    });
    const cards=(cardsRes.data||[]).map(c=>({id:c.id,name:c.name,limit:Number(c.credit_limit||0),close:c.closing_day??'',due:c.due_day??'',color:c.color||'#4f9cff'}));
    (expensesRes.data||[]).forEach(e=>{
-    // Despesas são agrupadas pela data real da compra, não pela competência.
+    // Despesas são agrupadas pela data real da compra dentro do ano selecionado.
     const purchaseDate=String(e.purchase_date||'');
     const match=purchaseDate.match(/^\d{4}-(\d{2})-\d{2}$/);
     const purchaseYear=match?Number(purchaseDate.slice(0,4)):0;
     const i=match?Number(match[1])-1:-1;
-    if(i<0||i>11)return;
+    if(purchaseYear!==PURCHASE_YEAR||i<0||i>11)return;
     months[i].expenses.push({id:e.id,desc:e.description,value:Number(e.amount),type:e.expense_type,cardId:e.card_id,date:purchaseDate,category:e.category,purchaseId:e.purchase_id,installmentNumber:e.installment_number,installmentCount:e.installment_count});
    });
    state={cards,months};render();setStatus('Conectado e sincronizado',true);
@@ -366,25 +375,43 @@ async function loadCloudData(){
  })();
  return syncPromise;
 }
+function populateMonthSelect(){
+ const sel=document.getElementById('monthSelect');sel.innerHTML='';
+ MONTHS.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m+' / '+YEAR;sel.append(o)});
+ sel.value=String(currentMonth);
+}
+async function changeYear(){
+ const nextYear=Number(val('yearSelect'));
+ if(!Number.isInteger(nextYear)||nextYear<2026||nextYear>2035)return;
+ YEAR=nextYear;PURCHASE_YEAR=YEAR;currentMonth=0;
+ populateMonthSelect();
+ document.getElementById('sidebarYear').textContent=YEAR;
+ document.getElementById('footerYear').textContent=YEAR;
+ document.getElementById('chartYearTag').textContent=String(YEAR);
+ document.getElementById('expenseDate').value=`${PURCHASE_YEAR}-01-01`;
+ document.querySelector('.income-panel .panel-head p').textContent='Receitas e despesas do ano de '+YEAR;
+ if(currentUser){await loadCloudData();}
+ else{state={cards:state.cards,months:Array.from({length:12},blankMonth)};render();}
+}
 function changeMonth(d){currentMonth=Math.max(0,Math.min(11,currentMonth+d));document.getElementById('monthSelect').value=currentMonth;render()}
 async function saveMonth(){if(!currentUser)return toast('Entre na sua conta primeiro.');let m=month();let paymentDay=val('paymentDay')===''?null:Number(val('paymentDay'));if(paymentDay!==null&&(!Number.isInteger(paymentDay)||paymentDay<1||paymentDay>31))return toast('Informe um dia de pagamento entre 1 e 31.');let payload={user_id:currentUser.id,competence:monthKey(currentMonth),salary_planned:num('salaryPlan'),payment_day:paymentDay,thirteenth_salary:num('thirteenthSalary'),vacation_amount:num('vacationAmount'),card_budget_planned:m.cardBudget,other_budget_planned:m.otherPlan};setBusy(true);try{const {data,error}=await supabaseClient.from('finance_months').upsert(payload,{onConflict:'user_id,competence'}).select().single();if(error)throw error;m.id=data.id;m.salaryPlan=Number(data.salary_planned||0);m.paymentDay=data.payment_day==null?'':Number(data.payment_day);m.thirteenthSalary=Number(data.thirteenth_salary||0);m.vacationAmount=Number(data.vacation_amount||0);render();toast('Planejamento salvo no Supabase.')}catch(e){toast('Erro ao salvar mês: '+e.message)}finally{setBusy(false)}}
 function showCardForm(){editingCard=null;['cardName','cardLimit','cardClose','cardDue'].forEach(id=>document.getElementById(id).value='');document.getElementById('saveCard').textContent='Adicionar cartão';document.getElementById('cardForm').classList.remove('hidden')}
 function hideCardForm(){document.getElementById('cardForm').classList.add('hidden')}
 async function saveCard(){if(!currentUser)return toast('Entre na sua conta primeiro.');let name=val('cardName').trim();if(!name){toast('Informe o nome do cartão.');return}let payload={user_id:currentUser.id,name,credit_limit:num('cardLimit'),closing_day:val('cardClose')?Number(val('cardClose')):null,due_day:val('cardDue')?Number(val('cardDue')):null,active:true};setBusy(true);try{let q=editingCard?supabaseClient.from('finance_cards').update(payload).eq('id',editingCard).eq('user_id',currentUser.id):supabaseClient.from('finance_cards').insert(payload);const {error}=await q;if(error)throw error;await loadCloudData();hideCardForm();toast('Cartão salvo no Supabase.')}catch(e){toast('Erro ao salvar cartão: '+e.message)}finally{setBusy(false)}}
 function cardSpend(id){return month().expenses.filter(e=>e.type==='card'&&e.cardId===id).reduce((a,e)=>a+e.value,0)}
-async function addExpense(){if(!currentUser)return toast('Entre na sua conta primeiro.');let desc=val('expenseDesc').trim(),value=num('expenseValue'),type=val('expenseType'),cardId=val('expenseCard');if(!desc||value<=0){toast('Informe a descrição e um valor válido.');return}if(type==='card'&&!cardId){toast('Cadastre e selecione um cartão.');return}setBusy(true);try{let competence=monthKey(currentMonth);let {error:monthError}=await supabaseClient.from('finance_months').upsert({user_id:currentUser.id,competence,salary_planned:month().salaryPlan,payment_day:month().paymentDay===''?null:Number(month().paymentDay),thirteenth_salary:month().thirteenthSalary,vacation_amount:month().vacationAmount,card_budget_planned:month().cardBudget,other_budget_planned:month().otherPlan},{onConflict:'user_id,competence'});if(monthError)throw monthError;let {error}=await supabaseClient.from('finance_expenses').insert({user_id:currentUser.id,competence,description:desc,amount:value,expense_type:type,card_id:type==='card'?cardId:null,purchase_date:val('expenseDate')||`${purchaseYear()}-${String(currentMonth+1).padStart(2,'0')}-01`,category:val('expenseCategory')});if(error)throw error;document.getElementById('expenseDesc').value='';document.getElementById('expenseValue').value='';await loadCloudData();toast('Despesa registrada no Supabase.')}catch(e){toast('Erro ao registrar despesa: '+e.message)}finally{setBusy(false)}}
+async function addExpense(){if(!currentUser)return toast('Entre na sua conta primeiro.');let desc=val('expenseDesc').trim(),value=num('expenseValue'),type=val('expenseType'),cardId=val('expenseCard'),purchaseDate=val('expenseDate')||`${YEAR}-${String(currentMonth+1).padStart(2,'0')}-01`;if(!desc||value<=0){toast('Informe a descrição e um valor válido.');return}if(type==='card'&&!cardId){toast('Cadastre e selecione um cartão.');return}if(!/^\d{4}-\d{2}-\d{2}$/.test(purchaseDate)||Number(purchaseDate.slice(0,4))!==YEAR){toast('A data da despesa deve estar dentro do ano de '+YEAR+'.');return}setBusy(true);try{let competence=monthKey(currentMonth);let {error:monthError}=await supabaseClient.from('finance_months').upsert({user_id:currentUser.id,competence,salary_planned:month().salaryPlan,payment_day:month().paymentDay===''?null:Number(month().paymentDay),thirteenth_salary:month().thirteenthSalary,vacation_amount:month().vacationAmount,card_budget_planned:month().cardBudget,other_budget_planned:month().otherPlan},{onConflict:'user_id,competence'});if(monthError)throw monthError;let {error}=await supabaseClient.from('finance_expenses').insert({user_id:currentUser.id,competence,description:desc,amount:value,expense_type:type,card_id:type==='card'?cardId:null,purchase_date:purchaseDate,category:val('expenseCategory')});if(error)throw error;document.getElementById('expenseDesc').value='';document.getElementById('expenseValue').value='';await loadCloudData();toast('Despesa registrada no Supabase.')}catch(e){toast('Erro ao registrar despesa: '+e.message)}finally{setBusy(false)}}
 async function removeExpense(id){if(!confirm('Excluir esta despesa do banco de dados?'))return;setBusy(true);try{const {error}=await supabaseClient.from('finance_expenses').delete().eq('id',id).eq('user_id',currentUser.id);if(error)throw error;await loadCloudData();toast('Despesa excluída.')}catch(e){toast('Erro ao excluir: '+e.message)}finally{setBusy(false)}}
 function editCard(id){let c=state.cards.find(x=>x.id===id);if(!c)return;editingCard=id;document.getElementById('cardName').value=c.name;document.getElementById('cardLimit').value=c.limit;document.getElementById('cardClose').value=c.close;document.getElementById('cardDue').value=c.due;document.getElementById('saveCard').textContent='Salvar alterações';document.getElementById('cardForm').classList.remove('hidden')}
 async function deleteCard(id){if(!confirm('Excluir este cartão? O banco impede a exclusão se houver despesas vinculadas.'))return;setBusy(true);try{const {error}=await supabaseClient.from('finance_cards').delete().eq('id',id).eq('user_id',currentUser.id);if(error)throw error;await loadCloudData();toast('Cartão excluído.')}catch(e){toast('Não foi possível excluir. Se houver despesas vinculadas, remova ou transfira esses lançamentos primeiro. '+e.message)}finally{setBusy(false)}}
 function month(){return state.months[currentMonth]}
 function render(){
- updateMonthOptions();
  let m=month();
+ document.getElementById('sidebarYear').textContent=YEAR;document.getElementById('footerYear').textContent=YEAR;document.getElementById('chartYearTag').textContent=String(YEAR);
  document.getElementById('salaryPlan').value=m.salaryPlan;
  document.getElementById('paymentDay').value=m.paymentDay;
  document.getElementById('thirteenthSalary').value=m.thirteenthSalary||0;
  document.getElementById('vacationAmount').value=m.vacationAmount||0;
- document.getElementById('expenseDate').value=`${purchaseYear()}-${String(currentMonth+1).padStart(2,'0')}-01`;
+ document.getElementById('expenseDate').value=`${PURCHASE_YEAR}-${String(currentMonth+1).padStart(2,'0')}-01`;
  let otherExpense=m.expenses.filter(e=>e.type==='other').reduce((a,e)=>a+e.value,0);
  let cardTotal=m.expenses.filter(e=>e.type==='card').reduce((a,e)=>a+e.value,0);
  let salary=Number(m.salaryPlan)||0,monthIncome=salary+(Number(m.thirteenthSalary)||0)+(Number(m.vacationAmount)||0),other=otherExpense,totalCards=cardTotal;
@@ -399,7 +426,7 @@ function render(){
  document.getElementById('salaryMetric').textContent=money(annualIncome);
  document.getElementById('salaryHint').textContent='Salários: '+money(annualSalary)+' · 13º: '+money(annualThirteenth)+' · férias: '+money(annualVacation);
  document.getElementById('cardsMetric').textContent=money(annualCards);
- document.getElementById('cardsHint').textContent='Compras de '+purchaseYear()+', agrupadas pela data da compra';
+ document.getElementById('cardsHint').textContent='Compras de '+PURCHASE_YEAR+', agrupadas pela data da compra';
  document.getElementById('otherMetric').textContent=money(annualOther);
  document.getElementById('balanceMetric').textContent=money(annualBalance);
  document.getElementById('balanceMetric').className=annualBalance>=0?'green':'red';
@@ -427,14 +454,24 @@ function renderExpenseTable(){
  const allItems=state.months.flatMap(m=>m.expenses||[]);
  let items=allItems.filter(e=>{if(filter==='all')return true;if(filter==='other')return e.type==='other';return e.type==='card'&&e.cardId===filter;}).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
  const body=document.getElementById('expenseTableBody');
- document.getElementById('expenseMonthLabel').textContent='Todas as compras de janeiro a dezembro de '+purchaseYear();
+ document.getElementById('expenseMonthLabel').textContent='Todas as compras de janeiro a dezembro de '+PURCHASE_YEAR;
  document.getElementById('expenseCount').textContent=items.length+' lançamento'+(items.length===1?'':'s');
  const total=items.reduce((sum,e)=>sum+Number(e.value||0),0);
  document.getElementById('expenseMonthTotal').innerHTML='<strong>'+money(total)+'</strong>';
  if(!items.length){body.innerHTML='<tr><td colspan="6" class="empty">Nenhuma despesa encontrada para este filtro.</td></tr>';return;}
  body.innerHTML=items.map(e=>{const card=state.cards.find(c=>c.id===e.cardId);const method=e.type==='card'?(card?'Cartão: '+escapeHtml(card.name):'Cartão'):'Outra despesa';return `<tr><td><strong>${escapeHtml(e.desc||'Sem descrição')}</strong></td><td>${escapeHtml(e.category||'—')}</td><td><span class="muted">${method}</span></td><td>${formatDate(e.date)||'—'}</td><td class="right expense-amount">${money(e.value)}</td><td class="right"><button class="expense-delete" onclick="removeExpense('${String(e.id).replace(/'/g,'')}')">Excluir</button></td></tr>`}).join('');
 }
-function renderAnnualTotals(){let salaryTotal=state.months.reduce((a,m)=>a+(Number(m.salaryPlan)||0),0);let cardTotal=state.months.reduce((a,m)=>a+m.expenses.filter(e=>e.type==='card').reduce((x,e)=>x+e.value,0),0);document.getElementById('annualSalaryTotal').textContent=money(salaryTotal);document.getElementById('annualCardsTotal').textContent=money(cardTotal)}
+function renderAnnualTotals(){
+ const salaryTotal=state.months.reduce((a,m)=>a+(Number(m.salaryPlan)||0),0);
+ const cardTotal=state.months.reduce((a,m)=>a+(m.expenses||[]).filter(e=>e.type==='card').reduce((x,e)=>x+(Number(e.value)||0),0),0);
+ const expenseTotal=state.months.reduce((a,m)=>a+(m.expenses||[]).reduce((x,e)=>x+(Number(e.value)||0),0),0);
+ document.getElementById('annualSalaryTotal').textContent=money(salaryTotal);
+ document.getElementById('annualCardsTotal').textContent=money(cardTotal);
+ const salaryBar=document.getElementById('annualSalaryBar');
+ const cardsBar=document.getElementById('annualCardsBar');
+ if(salaryBar)salaryBar.style.width=(salaryTotal>0?100:0)+'%';
+ if(cardsBar)cardsBar.style.width=(expenseTotal>0?Math.min(100,cardTotal/expenseTotal*100):0)+'%';
+}
 function monthlyExpenseTotal(m){
  return (m.expenses||[]).reduce((sum,e)=>sum+Math.max(0,Number(e.value)||0),0);
 }
@@ -450,7 +487,7 @@ function expensesByPurchaseMonth(){
    const match=date.match(/^\d{4}-(\d{2})-\d{2}$/);
    const year=match?Number(date.slice(0,4)):0;
    const purchaseMonth=match?Number(match[1])-1:-1;
-   if(year===purchaseYear()&&purchaseMonth>=0&&purchaseMonth<12){
+   if(year===PURCHASE_YEAR&&purchaseMonth>=0&&purchaseMonth<12){
     totals[purchaseMonth]+=Math.max(0,Number(e.value)||0);
    }
   });
@@ -502,7 +539,7 @@ function renderIncomeChart(){
   const barWidth=17,gap=5;
   [
    {value:item.income,color:'#35d39a',label:'Receitas',x:center-barWidth-gap/2},
-   {value:item.expense,color:'#69a7ff',label:'Despesas '+purchaseYear(),x:center+gap/2}
+   {value:item.expense,color:'#69a7ff',label:'Despesas '+PURCHASE_YEAR,x:center+gap/2}
   ].forEach(series=>{
    const height=Math.max(0,(series.value/maxY)*chartHeight);
    const rect=document.createElementNS(ns,'rect');
@@ -542,7 +579,65 @@ function renderChart(){
 }
 function formatDate(s){if(!s)return '';let [y,m,d]=s.split('-');return `${d}/${m}`}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function exportData(){let blob=new Blob([JSON.stringify({year:selectedYear,cards:state.cards,months:state.months},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='meu-financeiro-'+selectedYear+'-backup.json';a.click();URL.revokeObjectURL(url);toast('Backup exportado.')}
+function exportData(){let blob=new Blob([JSON.stringify({year:YEAR,cards:state.cards,months:state.months},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='meu-financeiro-'+YEAR+'-backup.json';a.click();URL.revokeObjectURL(url);toast('Backup exportado.')}
+
+function initializeNavigation(){
+ const home=document.getElementById('financeHome');
+ const frameShell=document.getElementById('appFrameShell');
+ const frame=document.getElementById('appFrame');
+ const title=document.getElementById('appFrameTitle');
+ const back=document.getElementById('backToFinance');
+ const appUrls={
+  carteira:'https://giovanogoveia.github.io/Carteira-de-investimentos/teste.html',
+  fiis:'https://giovanogoveia.github.io/Carteira-de-investimentos/Fiis_Dy.html',
+  irrf:'' // Informe aqui o endereço publicado do aplicativo Meu IRRF.
+ };
+ const appTitles={carteira:'Minha Carteira',fiis:'FIIs DY',irrf:'Meu IRRF'};
+ const navLinks=[...document.querySelectorAll('.side-link,.mobile-link')];
+ const sectionLinks=navLinks.filter(link=>(link.getAttribute('href')||'').startsWith('#')&&!link.dataset.app);
+ const sections=['overview','planning','cards','expenses','annual'].map(id=>document.getElementById(id)).filter(Boolean);
+ function setActive(target){
+  navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')===target));
+ }
+ function showHome(target='#overview'){
+  frameShell.hidden=true;
+  home.style.display='';
+  setActive(target);
+  const id=target.slice(1);
+  const section=document.getElementById(id);
+  if(section) section.scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ function openApp(key,link){
+  const url=appUrls[key];
+  if(!url){
+   if(typeof toast==='function')toast('Configure o endereço do aplicativo Meu IRRF no código antes de abrir.');
+   return;
+  }
+  home.style.display='none';
+  frameShell.hidden=false;
+  title.textContent=appTitles[key]||'Aplicativo';
+  if(frame.dataset.currentUrl!==url){frame.src=url;frame.dataset.currentUrl=url;}
+  setActive(link.getAttribute('href'));
+ }
+ navLinks.filter(link=>link.dataset.app).forEach(link=>link.addEventListener('click',event=>{
+  event.preventDefault();openApp(link.dataset.app,link);
+ }));
+ sectionLinks.forEach(link=>link.addEventListener('click',event=>{
+  event.preventDefault();showHome(link.getAttribute('href'));
+ }));
+ if(back)back.addEventListener('click',()=>showHome('#overview'));
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   if(home.style.display==='none')return;
+   const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+   if(!visible)return;
+   setActive('#'+visible.target.id);
+  },{rootMargin:'-18% 0px -62% 0px',threshold:[0,.1,.25,.5]});
+  sections.forEach(section=>observer.observe(section));
+ }
+}
+
+initializeNavigation();
 init();
 </script>
 </body>
