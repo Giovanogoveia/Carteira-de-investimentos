@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#071D2A">
 <title>Meu Financeiro | Controle mensal</title>
 <style>
 :root{--bg:#080e19;--panel:#101a2b;--panel2:#142137;--line:#23334c;--text:#edf4ff;--muted:#91a2bb;--green:#35d39a;--red:#ff7185;--blue:#69a7ff;--amber:#f5c46a;--radius:20px}
@@ -128,9 +128,957 @@ body{background:radial-gradient(ellipse at 12% -12%,#12414a 0,transparent 36%),r
   .ledger-section{padding:13px;border-radius:15px;}
 }
 
+
+/* PALETA FINANCEFLOW — visual moderno, vibrante e consistente */
+:root{
+ --bg:#07111f;
+ --panel:#0d1b2e;
+ --panel2:#11243b;
+ --line:#203a59;
+ --text:#f1f7ff;
+ --muted:#91a9c5;
+ --green:#20e3a2;
+ --red:#ff765f;
+ --blue:#3d96ff;
+ --amber:#ffad42;
+ --radius:16px;
+ --accent:#328dff;
+ --cyan:#20d9f2;
+}
+body{
+ background:
+  radial-gradient(ellipse at 8% -12%,rgba(38,130,255,.22),transparent 36%),
+  radial-gradient(ellipse at 100% 4%,rgba(20,213,220,.13),transparent 30%),
+  radial-gradient(ellipse at 55% 110%,rgba(20,227,162,.07),transparent 35%),
+  var(--bg);
+}
+.sidebar{background:linear-gradient(180deg,#09182a 0%,#071321 100%);border-right-color:#1d3b5e}
+.side-mark,.logo{background:linear-gradient(135deg,#258cff,#20d9f2);color:#041525;box-shadow:0 7px 24px rgba(40,145,255,.28)}
+.side-accent{color:var(--cyan)}
+.side-link{color:#91a8c4;transition:background .18s ease,color .18s ease,transform .18s ease}
+.side-link.active,.side-link:hover{background:linear-gradient(90deg,rgba(47,139,255,.19),rgba(32,217,242,.07));color:#f4f9ff}
+.side-link.active{box-shadow:inset 3px 0 var(--cyan)}
+.metric,.panel,.connection-panel,.ledger-section{
+ background:linear-gradient(145deg,rgba(17,37,61,.98),rgba(10,25,43,.98));
+ border-color:#234263;
+ box-shadow:0 10px 28px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.025);
+}
+.metric{border-radius:16px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.metric:hover{transform:translateY(-2px);border-color:#367fc0;box-shadow:0 14px 32px rgba(0,0,0,.28),0 0 20px rgba(47,139,255,.07)}
+.metric:after{width:130px;height:130px;right:-40px;top:-55px;opacity:.17;filter:blur(5px)}
+.metric:nth-child(1){--glow:#20e3a2!important}
+.metric:nth-child(2){--glow:#ffad42!important}
+.metric:nth-child(3){--glow:#20d9f2!important}
+.metric:nth-child(4){--glow:#3d96ff!important}
+.green{color:#20e3a2!important}.blue{color:#45c8f2!important}.amber{color:#ffb44f!important}.red{color:#ff8b62!important}
+.metric-icon,.account-icon{background:rgba(61,150,255,.12);color:#58b8ff}
+.btn-primary{background:linear-gradient(115deg,#267fff,#16bddb);box-shadow:0 6px 18px rgba(37,137,255,.25);color:#fff}
+.btn-primary:hover{filter:brightness(1.13);box-shadow:0 8px 22px rgba(37,137,255,.34)}
+.btn-quiet{background:#142b47;border-color:#2a4d72;color:#e4f1ff}
+.btn-danger,.expense-delete{background:rgba(255,125,83,.12);border-color:rgba(255,125,83,.35);color:#ff9a73}
+.field input,.field select,.connection-controls input,.year-filter select,#expenseCardFilter{
+ background:#09182a!important;border-color:#294765!important;color:var(--text)!important;
+}
+.field input:focus,.field select:focus,.connection-controls input:focus,.year-filter select:focus{
+ border-color:#36b9ff!important;box-shadow:0 0 0 3px rgba(54,185,255,.14)!important;outline:none;
+}
+.month-control,.year-filter,.pill{background:linear-gradient(145deg,#102640,#0b1d32);border-color:#294b6d;color:#eaf5ff}
+.progress{background:#1b3552}.progress span{background:linear-gradient(90deg,#20e3a2,#20d9f2,#3d96ff)}
+.bar{background:linear-gradient(180deg,#20d9f2 0%,#328dff 100%);box-shadow:0 4px 16px rgba(32,180,242,.2)}
+.legend-income{background:#20e3a2}.legend-expense{background:#ffad42}
+.account-icon{background:rgba(32,227,162,.13);color:#20e3a2}.expense-icon{background:rgba(255,173,66,.13);color:#ffad42}.other-icon{background:rgba(61,150,255,.13);color:#58aaff}
+.expense{background:#0b1b2e;border-color:#24415f}.expense-table-wrap{border-color:#294765}.expense-table th,.expense-table tfoot td{background:#10243b}.expense-table tbody tr:hover{background:rgba(61,150,255,.07)}
+.tag{background:rgba(32,227,162,.13);color:#54efbd}.tag.pending{background:rgba(255,173,66,.14);color:#ffc36f}
+.chart-legend{color:#9bb3ce}.chart-months,.chart-y{color:#819bb9}
+.app-frame-topbar{background:#0a1b2e;border-bottom-color:#254464}#appFrame{background:#07111f}
+.mobile-menu{background:rgba(7,18,32,.96)!important;border-top-color:#244464!important;box-shadow:0 -8px 28px rgba(0,0,0,.4)}
+.mobile-link{color:#8ea8c6}.mobile-link.active{color:#43d9f2!important;background:rgba(47,139,255,.17)!important}
+.toast{background:#102b46;border-color:#2875ad;color:#f1f8ff}
+.table-wrap th{color:#9db5d0}td{border-bottom-color:rgba(135,174,214,.10)}
+.side-apps{border-top-color:#244464}.app-shortcut-icon{color:#20d9f2}
+@media(hover:hover){.panel:hover{border-color:#2b4f75}}
+
+
+/* REFINAMENTO VISUAL — azul-marinho, azul elétrico, ciano e verde */
+:root{
+ --bg:#06101e;--panel:#0d1b2d;--panel2:#122640;--line:#244362;
+ --text:#f3f8ff;--muted:#9aadc6;--green:#27e0a3;--red:#ff796f;
+ --blue:#55a5ff;--amber:#ffb454;--accent:#328dff;--cyan:#22d7ef;
+}
+body{
+ background:
+  radial-gradient(ellipse at 8% -12%,rgba(42,132,255,.22),transparent 37%),
+  radial-gradient(ellipse at 96% 2%,rgba(34,215,239,.13),transparent 31%),
+  linear-gradient(145deg,#071426 0%,#060f1c 58%,#081725 100%);
+}
+.sidebar{background:linear-gradient(180deg,#0a1b30 0%,#071321 100%);border-right:1px solid #1d3b5b;box-shadow:8px 0 28px rgba(0,0,0,.12)}
+.side-mark,.logo{background:linear-gradient(135deg,#318cff,#22d7ef);color:#061525;box-shadow:0 0 24px rgba(49,140,255,.25)}
+.side-link{border:1px solid transparent;border-radius:11px;transition:background .18s,border-color .18s,color .18s}
+.side-link.active{background:linear-gradient(100deg,rgba(49,140,255,.2),rgba(34,215,239,.08));border-color:rgba(69,157,255,.2);box-shadow:inset 3px 0 #22d7ef;color:#f5fbff}
+.side-link:hover{background:rgba(49,140,255,.11);border-color:rgba(69,157,255,.16)}
+.app{color:var(--text)}
+.metric,.panel,.connection-panel,.ledger-section{
+ background:linear-gradient(145deg,rgba(17,39,65,.97),rgba(9,24,42,.98));
+ border:1px solid rgba(65,112,157,.38);
+ box-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.metric{position:relative;isolation:isolate;overflow:hidden;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.metric:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,rgba(66,153,255,.055),transparent 58%)}
+.metric:after{width:120px;height:120px;right:-38px;top:-48px;opacity:.18;filter:blur(9px)}
+.metric:hover{transform:translateY(-2px);border-color:rgba(66,165,255,.65);box-shadow:0 16px 34px rgba(0,0,0,.3),0 0 22px rgba(43,145,255,.09)}
+.metric-icon,.account-icon{border:1px solid rgba(75,166,255,.18);background:rgba(49,140,255,.13);color:#69c5ff}
+.metric strong{letter-spacing:-.65px}
+.green{color:#27e0a3!important}.blue{color:#55b8ff!important}.amber{color:#ffbd65!important}.red{color:#ff887d!important}
+.btn-primary{background:linear-gradient(110deg,#287fff 0%,#168fdc 52%,#18c3dc 100%);color:#fff;border:1px solid rgba(132,207,255,.22);box-shadow:0 7px 20px rgba(31,132,255,.23);transition:transform .18s,filter .18s,box-shadow .18s}
+.btn-primary:hover{transform:translateY(-1px);filter:brightness(1.12);box-shadow:0 10px 24px rgba(31,132,255,.32)}
+.btn-quiet{background:linear-gradient(135deg,#17314f,#11263f);border:1px solid #315477;color:#e8f4ff}
+.btn-danger,.expense-delete{background:rgba(255,121,111,.10);border-color:rgba(255,121,111,.3);color:#ff9a91}
+.field input,.field select,.connection-controls input,.year-filter select,#expenseCardFilter{background:#081629!important;border:1px solid #294967!important;color:#f3f8ff!important}
+.field input:focus,.field select:focus,.connection-controls input:focus,.year-filter select:focus{border-color:#37b9f3!important;box-shadow:0 0 0 3px rgba(55,185,243,.14)!important;outline:none}
+.month-control,.year-filter,.pill{background:linear-gradient(135deg,#122b47,#0b1d32);border:1px solid #2a4c6c;color:#edf7ff}
+.progress{background:#1a3551}.progress span{background:linear-gradient(90deg,#27e0a3,#22d7ef,#438eff)}
+.bar{background:linear-gradient(180deg,#22d7ef 0%,#328dff 100%);box-shadow:0 4px 16px rgba(34,185,239,.22)}
+.legend-income{background:#27e0a3}.legend-expense{background:#ffb454}
+.account-icon{background:rgba(39,224,163,.12);color:#27e0a3}.expense-icon{background:rgba(255,180,84,.13);color:#ffbd65}.other-icon{background:rgba(85,165,255,.13);color:#68b7ff}
+.expense{background:#0a1a2d;border-color:#294765}.expense-table-wrap{border-color:#294967}.expense-table th,.expense-table tfoot td{background:#112741}.expense-table tbody tr:hover{background:rgba(63,150,255,.075)}
+.tag{background:rgba(39,224,163,.13);color:#59edbd;border:1px solid rgba(39,224,163,.13)}.tag.pending{background:rgba(255,180,84,.13);color:#ffd08a;border-color:rgba(255,180,84,.14)}
+.chart-legend{color:#a9bed7}.chart-months,.chart-y{color:#8da6c2}
+.app-frame-topbar{background:#0b1c30;border-bottom:1px solid #284967}#appFrame{background:#06101e}
+.mobile-menu{background:rgba(7,19,34,.97)!important;border-top:1px solid #294967!important;box-shadow:0 -9px 30px rgba(0,0,0,.42)}
+.mobile-link{color:#9bb0c9}.mobile-link.active{color:#58dff2!important;background:rgba(49,140,255,.16)!important;border-radius:12px}
+.toast{background:#102b46;border:1px solid #2d7bb0;color:#f3f9ff}
+.table-wrap th{color:#a9c1dc}td{border-bottom-color:rgba(126,169,211,.11)}
+.side-apps{border-top-color:#294967}.app-shortcut-icon{color:#22d7ef}
+@media(hover:hover){.panel:hover{border-color:rgba(67,150,220,.62)}}
+@media(max-width:700px){
+ .metric,.panel,.connection-panel,.ledger-section{box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.025)}
+ .metric:after{opacity:.12}
+}
+
+
+/* =====================================================
+   FINANCEFLOW — PALETA VIBRANTE MODERNA
+   Laranja | Verde | Azul elétrico | Roxo | Azul-marinho
+   Alteração exclusivamente visual: CSS.
+   ===================================================== */
+:root {
+  --bg: #090e1b;
+  --panel: #111a2b;
+  --panel2: #17243a;
+  --line: #293b58;
+  --text: #f3f6ff;
+  --muted: #9eacc5;
+  --green: #35df9a;
+  --red: #ff795e;
+  --blue: #399bff;
+  --amber: #ff8c32;
+  --accent: #8b70ff;
+  --cyan: #28d7e8;
+  --purple: #9b7bff;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(57,155,255,.13), transparent 32%),
+    radial-gradient(ellipse at 92% 8%, rgba(139,112,255,.12), transparent 30%),
+    radial-gradient(ellipse at 55% 100%, rgba(40,215,232,.055), transparent 35%),
+    #090e1b;
+  color: var(--text);
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #101a2d 0%, #0a1120 100%);
+  border-right-color: #263754;
+}
+.side-mark, .logo {
+  background: linear-gradient(135deg, #399bff, #28d7e8);
+  color: #071321;
+  box-shadow: 0 7px 24px rgba(40,160,255,.22);
+}
+.side-accent { color: #28d7e8; }
+.side-label { color: #8192af; }
+.side-link { color: #aab8d0; transition: .25s ease; }
+.side-link.active, .side-link:hover {
+  background: linear-gradient(90deg, rgba(57,155,255,.18), rgba(139,112,255,.07));
+  color: #f4f7ff;
+}
+.side-link.active { box-shadow: inset 3px 0 #399bff; }
+
+.metric, .panel, .connection-panel, .ledger-section {
+  background: linear-gradient(145deg, #17243a 0%, #101a2b 100%);
+  border-color: #2b3e5e;
+  box-shadow: 0 10px 28px rgba(0,0,0,.27), inset 0 1px 0 rgba(255,255,255,.035);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.metric:hover {
+  border-color: #5276a9;
+  box-shadow: 0 14px 32px rgba(0,0,0,.34), 0 0 22px rgba(57,155,255,.08);
+}
+.metric:nth-child(1) { --glow: #35df9a !important; }
+.metric:nth-child(2) { --glow: #ff8c32 !important; }
+.metric:nth-child(3) { --glow: #399bff !important; }
+.metric:nth-child(4) { --glow: #9b7bff !important; }
+.green { color: #35df9a !important; }
+.blue { color: #399bff !important; }
+.amber { color: #ffad5c !important; }
+.red { color: #ff795e !important; }
+.purple { color: #aa91ff !important; }
+.metric-icon, .account-icon { background: rgba(57,155,255,.13); color: #58b1ff; }
+
+.btn-primary {
+  background: linear-gradient(115deg, #399bff, #28d7e8);
+  box-shadow: 0 6px 18px rgba(40,170,255,.19);
+  color: #071321;
+  transition: .25s ease;
+}
+.btn-primary:hover {
+  filter: brightness(1.09);
+  box-shadow: 0 8px 24px rgba(40,170,255,.27);
+}
+.btn-quiet { background: #202d45; border-color: #3b5275; color: #e7efff; }
+.btn-danger, .expense-delete {
+  background: rgba(255,121,94,.11);
+  border-color: rgba(255,121,94,.32);
+  color: #ff927d;
+}
+
+.field input, .field select, .connection-controls input,
+.year-filter select, #expenseCardFilter {
+  background: #0d1627 !important;
+  border-color: #344969 !important;
+  color: var(--text) !important;
+}
+.field input:focus, .field select:focus, .connection-controls input:focus,
+.year-filter select:focus {
+  border-color: #399bff !important;
+  box-shadow: 0 0 0 3px rgba(57,155,255,.14) !important;
+  outline: none;
+}
+.month-control, .year-filter, .pill {
+  background: linear-gradient(145deg, #1a2942, #111c30);
+  border-color: #3a5073;
+  color: #eef4ff;
+}
+.month-control option, .year-filter option { background: #15223a; }
+
+.progress { background: #2a3a55; }
+.progress span { background: linear-gradient(90deg, #35df9a, #28d7e8, #399bff); }
+.bar {
+  background: linear-gradient(180deg, #28d7e8 0%, #399bff 55%, #8b70ff 100%);
+  box-shadow: 0 4px 16px rgba(57,155,255,.18);
+}
+.legend-income { background: #35df9a; }
+.legend-expense { background: #ff8c32; }
+.chart-legend { color: #b6c5df; }
+.chart-months, .chart-y { color: #8fa1bf; }
+
+.expense { background: #111c2e; border-color: #2c405f; }
+.account-icon { background: rgba(53,223,154,.12); color: #35df9a; }
+.expense-icon { background: rgba(255,155,69,.13); color: #ffad5c; }
+.other-icon { background: rgba(155,123,255,.13); color: #ad95ff; }
+.expense-table-wrap { border-color: #2b3e5e; }
+.expense-table th, .expense-table tfoot td { background: #1a2942; }
+.expense-table tbody tr:hover { background: rgba(57,155,255,.055); }
+.tag { background: rgba(53,223,154,.13); color: #58e7ae; }
+.tag.pending { background: rgba(255,155,69,.14); color: #ffbd7e; }
+
+.app-frame-topbar { background: #111c2e; border-bottom-color: #2b3e5e; }
+#appFrame { background: #090e1b; }
+.mobile-menu {
+  background: rgba(11,18,32,.97) !important;
+  border-top-color: #2b3e5e !important;
+  box-shadow: 0 -8px 28px rgba(0,0,0,.45);
+}
+.mobile-link { color: #9eacc5; }
+.mobile-link.active { color: #45b4ff !important; background: rgba(57,155,255,.13) !important; }
+.toast { background: #172943; border-color: #3b6ca2; color: #f2f7ff; }
+.table-wrap th { color: #b7c8e2; }
+td { border-bottom-color: rgba(57,155,255,.10); }
+.side-apps { border-top-color: #2b3e5e; }
+.app-shortcut-icon { color: #28d7e8; }
+.user-avatar { background: #263e63; color: #8fd6ff; }
+
+@media (hover: hover) {
+  .panel:hover { border-color: #45638c; }
+}
+@media (max-width: 768px) {
+  body { background-color: #090e1b; }
+  .metric, .panel, .connection-panel, .ledger-section {
+    background: linear-gradient(145deg, #17243a, #101a2b);
+    border-color: #2b3e5e;
+    box-shadow: 0 6px 20px rgba(0,0,0,.24);
+  }
+  .btn-primary { box-shadow: 0 4px 12px rgba(40,170,255,.16); }
+  .mobile-menu {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+
+/* PALETA LIMA + LARANJA — identidade visual atualizada */
+:root{
+ --bg:#10150b;--panel:#1b2410;--panel2:#263316;--line:#3b4a20;
+ --text:#f5f8e9;--muted:#aab78e;--green:#bfff00;--red:#ff805c;
+ --blue:#ff9d24;--amber:#ff9d24;--accent:#bfff00;--cyan:#ff9d24;
+}
+body{
+ background:radial-gradient(ellipse at 12% -12%,rgba(158,205,0,.20) 0,transparent 36%),
+ radial-gradient(ellipse at 95% 0%,rgba(255,132,0,.16) 0,transparent 30%),var(--bg);
+}
+.sidebar{background:linear-gradient(180deg,#171f0b 0%,#10160a 100%);border-right-color:#39491b}
+.side-mark,.logo{background:linear-gradient(135deg,#bfff00,#ff9d24);color:#172006;box-shadow:0 7px 24px rgba(196,240,0,.22)}
+.side-accent{color:#bfff00}
+.side-link{color:#aab78e}
+.side-link.active,.side-link:hover{background:linear-gradient(90deg,rgba(196,240,0,.17),rgba(255,157,36,.10));color:#f8ffe8}
+.side-link.active{box-shadow:inset 3px 0 #bfff00}
+.metric,.panel,.connection-panel{background:linear-gradient(145deg,#222d13,#171f0e);border-color:#3b4a20}
+.metric:hover{border-color:#a6cf00;box-shadow:0 14px 32px rgba(0,0,0,.28),0 0 20px rgba(196,240,0,.09)}
+.metric:nth-child(1){--glow:#bfff00!important}.metric:nth-child(2){--glow:#ff9d24!important}
+.metric:nth-child(3){--glow:#bfff00!important}.metric:nth-child(4){--glow:#ff9d24!important}
+.green{color:#bfff00!important}.blue{color:#ffad42!important}.amber{color:#ffad42!important}.red{color:#ff805c!important}
+.metric-icon,.account-icon{background:rgba(196,240,0,.12);color:#d2f53b}
+.expense-icon{background:rgba(255,157,36,.15);color:#ffad42}
+.btn-primary{background:linear-gradient(115deg,#b6e600,#ff941f);box-shadow:0 6px 18px rgba(196,240,0,.20);color:#172006}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-quiet{background:#293519;border-color:#4b5c27;color:#f1f7df}
+.btn-danger,.expense-delete{background:rgba(255,128,92,.12);border-color:rgba(255,128,92,.35);color:#ff9b7c}
+.month-control,.year-filter,.pill{background:linear-gradient(145deg,#253216,#19220f);border-color:#4b5c27;color:#f4f8e8}
+.month-control option,.year-filter option{background:#1b2410}
+.field input,.field select,.connection-controls input{background:#141c0c;border-color:#455529;color:var(--text)}
+.field input:focus,.field select:focus{border-color:#bfff00;box-shadow:0 0 0 3px rgba(196,240,0,.16)}
+.progress{background:#35431d}.progress span{background:linear-gradient(90deg,#bfff00,#ff9d24)}
+.bar{background:linear-gradient(180deg,#ffad42 0%,#bfff00 100%);box-shadow:0 4px 16px rgba(196,240,0,.18)}
+.legend-income{background:#bfff00}.legend-expense{background:#ff9d24}
+.chart-legend{color:#b6c39b}
+.expense{background:#1a230f;border-color:#39491e}
+.expense-table-wrap{border-color:#3b4a20}.expense-table th,.expense-table tfoot td{background:#202b12}
+.expense-table tbody tr:hover{background:rgba(196,240,0,.045)}
+.expense-table td{border-bottom-color:rgba(196,240,0,.08)}
+.tag{background:rgba(196,240,0,.14);color:#d5f64a}.tag.pending{background:rgba(255,157,36,.16);color:#ffc16b}
+.toast{background:#273517;border-color:#78951d;color:#f5f8e9}
+.app-frame-topbar{background:#17200c;border-bottom-color:#3b4a20}
+#appFrame{background:#10150b}
+.mobile-menu{background:rgba(18,25,10,.97);border-top-color:#3b4a20}
+.mobile-link.active{color:#bfff00;background:rgba(196,240,0,.12)}
+@media(max-width:760px){.mobile-menu{background:rgba(18,25,10,.97)}}
+
+
+/* Paleta final: verde-lima + azul piscina, com laranja pontual */
+:root{
+ --bg:#07131b;--panel:#0d202b;--panel2:#122b38;--line:#21404b;
+ --text:#edf8fa;--muted:#91a9b2;
+ --green:#bfff00;--blue:#20d5e5;--amber:#ff8c32;--red:#ff7888;
+}
+body{background:radial-gradient(ellipse at 12% -12%,#263b16 0,transparent 34%),radial-gradient(ellipse at 95% 0%,#103b49 0,transparent 32%),var(--bg)}
+.logo,.side-mark{background:linear-gradient(135deg,#bfff00,#20d5e5);color:#07131b;box-shadow:0 6px 20px #20d5e533}
+.side-accent,.side-link.active,.side-link:hover,.app-shortcut-icon{color:#bfff00}
+.side-link.active,.side-link:hover{background:#182b28}
+.side-link.active{box-shadow:inset 3px 0 #bfff00}
+.btn-primary{background:linear-gradient(120deg,#bfff00,#20d5e5);color:#07131b;box-shadow:0 5px 16px #20d5e522}
+.progress span{background:linear-gradient(90deg,#bfff00,#20d5e5)}
+.bar{background:linear-gradient(180deg,#20d5e5,#1597b5);box-shadow:0 4px 13px #20d5e522}
+.legend-income{background:#bfff00}.legend-expense{background:#20d5e5}
+.field input:focus,.field select:focus{border-color:#20d5e5;box-shadow:0 0 0 2px #20d5e522}
+.tag{background:#26330e;color:#d5f64a}
+.connection-status{color:#ffad5c}
+.metric[style*="--glow"]{--glow:#20d5e5}
+
+
+/* PALETA FINAL CONFIRMADA — VERDE-LIMÃO + AZUL PISCINA + LARANJA */
+:root{
+  --green:#BFFF00;
+  --blue:#20D5E5;
+  --cyan:#20D5E5;
+  --amber:#FF8C32;
+  --accent:#20D5E5;
+}
+.logo,.side-mark{background:linear-gradient(125deg,#BFFF00 0%,#20D5E5 100%)!important;color:#07131b!important;box-shadow:0 0 22px rgba(32,213,229,.20)!important}
+.side-accent,.app-shortcut-icon{color:#BFFF00!important}
+.side-link.active,.side-link:hover{color:#BFFF00!important;background:linear-gradient(90deg,rgba(191,255,0,.12),rgba(32,213,229,.08))!important}
+.side-link.active{box-shadow:inset 3px 0 #BFFF00!important}
+.green{color:#BFFF00!important}.blue{color:#20D5E5!important}.amber{color:#FF8C32!important}
+.btn-primary{background:linear-gradient(115deg,#BFFF00 0%,#20D5E5 100%)!important;color:#07131b!important;border:0!important;box-shadow:0 6px 18px rgba(32,213,229,.17)!important}
+.btn-primary:hover{filter:brightness(1.08);box-shadow:0 8px 22px rgba(191,255,0,.15)!important}
+.field input:focus,.field select:focus,.connection-controls input:focus,.year-filter select:focus{border-color:#20D5E5!important;box-shadow:0 0 0 3px rgba(32,213,229,.14)!important}
+.progress span{background:linear-gradient(90deg,#BFFF00 0%,#20D5E5 100%)!important}
+.bar{background:linear-gradient(180deg,#20D5E5 0%,#168fa8 100%)!important;box-shadow:0 4px 14px rgba(32,213,229,.18)!important}
+.legend-income{background:#BFFF00!important}.legend-expense{background:#FF8C32!important}
+.account-icon{background:rgba(191,255,0,.12)!important;color:#BFFF00!important}
+.expense-icon{background:rgba(255,140,50,.12)!important;color:#FF8C32!important}
+.other-icon{background:rgba(32,213,229,.12)!important;color:#20D5E5!important}
+.tag{background:rgba(191,255,0,.12)!important;color:#D7FF69!important;border-color:rgba(191,255,0,.16)!important}
+.tag.pending{background:rgba(255,140,50,.13)!important;color:#FFB477!important;border-color:rgba(255,140,50,.18)!important}
+.connection-status{color:#FF8C32!important}
+.mobile-link.active{color:#BFFF00!important;background:rgba(191,255,0,.10)!important}
+.metric:nth-child(1){--glow:#BFFF00!important}.metric:nth-child(2){--glow:#FF8C32!important}.metric:nth-child(3){--glow:#20D5E5!important}.metric:nth-child(4){--glow:#20D5E5!important}
+
+/* FinanceFlow — tema claro minimalista */
+:root{--bg:#FFFFFF!important;--panel:#FFFFFF!important;--panel2:#FFFFFF!important;--line:#E2E5E9!important;--text:#20242B!important;--muted:#737B86!important;--green:#57951F!important;--red:#D94B55!important;--blue:#2786B8!important;--amber:#C77A22!important;--radius:16px!important;color-scheme:light}
+html,body{background:#FFFFFF!important;color:#20242B!important}
+body{background:#FFFFFF!important;color:#20242B!important}
+.sidebar{background:#FFFFFF!important;border-right:1px solid #E5E7EB!important;color:#20242B!important;box-shadow:2px 0 12px rgba(15,23,42,.025)!important}
+.side-brand{color:#20242B!important}.side-mark{background:#F1F5F9!important;color:#2786B8!important;box-shadow:none!important}.side-accent{color:#2786B8!important}
+.side-label{color:#9299A3!important}.side-link{color:#626B76!important}.side-link.active,.side-link:hover{background:#F3F6F8!important;color:#20242B!important}.side-link.active{box-shadow:inset 3px 0 #78A92B!important}
+.side-user{border-top:1px solid #E5E7EB!important}.side-user b{color:#20242B!important}.side-user small{color:#7A838E!important}.user-avatar{background:#EEF4E7!important;color:#5D8F24!important}
+.metric,.panel,.connection-panel{background:#FFFFFF!important;border:1px solid #E2E5E9!important;box-shadow:0 3px 14px rgba(15,23,42,.045)!important;color:#20242B!important}
+.metric:after{opacity:.035!important}.metric-head,.metric small,.sub,.panel-head p,.note,.muted,.field label,.progress-meta,.ledger-heading p{color:#737B86!important}
+h1,h2,h3,.metric strong,.expense-info strong,.expense-side strong,.card-name,.ledger-section h2{color:#20242B!important}
+.pill,.month-control,.btn-quiet{background:#F7F8FA!important;border:1px solid #E1E5E9!important;color:#3E4650!important}
+.month-control button,.month-control select{color:#303841!important}.month-control option{background:#FFFFFF!important;color:#20242B!important}
+.btn-primary{background:#2786B8!important;color:#FFFFFF!important;box-shadow:none!important}.btn-primary:hover{filter:brightness(.96)!important}
+.btn-danger,.expense-delete{background:#FFF3F3!important;border:1px solid #F2D1D3!important;color:#C43D49!important}
+.field input,.field select,.connection-controls input,input,select,textarea{background:#FFFFFF!important;border:1px solid #D9DEE4!important;color:#20242B!important}
+.field input::placeholder,.connection-controls input::placeholder,input::placeholder,textarea::placeholder{color:#9AA1AA!important}
+.field input:focus,.field select:focus,.connection-controls input:focus,input:focus,select:focus,textarea:focus{border-color:#2786B8!important;box-shadow:0 0 0 3px rgba(39,134,184,.10)!important;outline:none!important}
+.progress{background:#EDF0F2!important}.progress span{background:#78A92B!important}
+th{color:#737B86!important;border-bottom:1px solid #E5E7EB!important}td{color:#343B44!important;border-bottom:1px solid #F0F1F3!important}
+.expense{background:#FFFFFF!important;border:1px solid #E6E9ED!important}.expense-info small{color:#7A838E!important}.expense-side button{color:#737B86!important}
+.ledger-section{border-top:1px solid #E5E7EB!important}.expense-table-wrap{border:1px solid #E2E5E9!important}.expense-table th,.expense-table tfoot td{background:#F7F8FA!important;color:#59616B!important}.expense-table tbody tr:hover{background:#F8FAFB!important}.expense-amount{color:#20242B!important}
+.chart{border-bottom:1px solid #E5E7EB!important}.bar-value,.bar-label,.chart-y,.chart-months{color:#737B86!important}.bar{background:#2786B8!important;box-shadow:none!important}
+.chart-legend{color:#737B86!important}.legend-income{background:#78A92B!important}.legend-expense{background:#2786B8!important}
+.account-row{border-bottom:1px solid #EEF0F2!important}.account-icon{background:#EEF5E7!important;color:#65952A!important}.expense-icon{background:#FFF1E8!important;color:#D77B32!important}.other-icon{background:#EAF4F9!important;color:#2786B8!important}
+.tag{background:#EEF5E7!important;color:#527F20!important;border:1px solid #DDEBCB!important}.tag.pending{background:#FFF4E8!important;color:#B66C23!important;border:1px solid #F3DFC8!important}
+.connection-left b{color:#20242B!important}.connection-left small{color:#737B86!important}.connection-status{color:#B66C23!important}
+.toast{background:#202B36!important;border:1px solid #3C4B59!important;color:#FFFFFF!important}
+.footer{color:#8A929C!important}
+.mobile-nav,.mobile-menu,.mobile-bottom-nav{background:#FFFFFF!important;border-color:#E2E5E9!important}
+.mobile-link{color:#68717C!important}.mobile-link.active{color:#5D8F24!important;background:#F1F6E9!important}
+@media(max-width:760px){.sidebar{background:#FFFFFF!important}}
+
+
+
+/* FinanceFlow — tema cinza-claro profissional */
+:root{
+  --bg:#F1F3F5!important;
+  --panel:#FFFFFF!important;
+  --panel2:#FFFFFF!important;
+  --line:#DDE2E7!important;
+  --text:#202833!important;
+  --muted:#707B87!important;
+  --green:#4F8F24!important;
+  --red:#D84B55!important;
+  --blue:#287FA8!important;
+  --amber:#C47A28!important;
+  color-scheme:light;
+}
+html,body{background:#F1F3F5!important;color:#202833!important}
+body{background:#F1F3F5!important}
+.app,.app-frame-shell{background:transparent!important}
+.sidebar{background:#FFFFFF!important;border-right:1px solid #DDE2E7!important;color:#202833!important;box-shadow:2px 0 12px rgba(15,23,42,.025)!important}
+.side-brand,.side-user b{color:#202833!important}
+.side-mark{background:#EDF2F5!important;color:#287FA8!important;box-shadow:none!important}
+.side-accent{color:#287FA8!important}
+.side-label,.side-user small{color:#87919C!important}
+.side-link{color:#5F6B77!important}
+.side-link.active,.side-link:hover{background:#F1F4F6!important;color:#202833!important}
+.side-link.active{box-shadow:inset 3px 0 #287FA8!important}
+.side-user{border-top:1px solid #E2E6EA!important}
+.user-avatar{background:#EAF2F5!important;color:#287FA8!important}
+.metric,.panel,.connection-panel,.account-panel,.income-panel{background:#FFFFFF!important;border:1px solid #DDE2E7!important;box-shadow:0 3px 14px rgba(15,23,42,.045)!important;color:#202833!important}
+.metric:after{opacity:.035!important}
+.metric-head,.metric small,.sub,.panel-head p,.note,.muted,.field label,.progress-meta,.ledger-heading p{color:#707B87!important}
+h1,h2,h3,.metric strong,.expense-info strong,.expense-side strong,.card-name,.ledger-section h2{color:#202833!important}
+.pill,.month-control,.btn-quiet,.year-filter{background:#F8F9FA!important;border:1px solid #DDE2E7!important;color:#3D4853!important}
+.month-control button,.month-control select{color:#303B46!important}
+.month-control option{background:#FFFFFF!important;color:#202833!important}
+.btn-primary{background:#287FA8!important;color:#FFFFFF!important;box-shadow:none!important}
+.btn-primary:hover{filter:brightness(.96)!important}
+.btn-danger,.expense-delete{background:#FFF3F3!important;border:1px solid #F0D2D4!important;color:#C43D49!important}
+.field input,.field select,.connection-controls input,input,select,textarea{background:#FFFFFF!important;border:1px solid #D7DDE3!important;color:#202833!important}
+.field input::placeholder,.connection-controls input::placeholder,input::placeholder,textarea::placeholder{color:#9AA3AC!important}
+.field input:focus,.field select:focus,.connection-controls input:focus,input:focus,select:focus,textarea:focus{border-color:#287FA8!important;box-shadow:0 0 0 3px rgba(40,127,168,.10)!important;outline:none!important}
+.progress{background:#E7EBEF!important}
+.progress span{background:linear-gradient(90deg,#6FA83A,#287FA8)!important}
+th{color:#707B87!important;border-bottom:1px solid #E1E5E9!important}
+td{color:#35404B!important;border-bottom:1px solid #EEF0F2!important}
+.expense{background:#FFFFFF!important;border:1px solid #E1E5E9!important}
+.expense-info small{color:#7B8691!important}
+.expense-side button{color:#707B87!important}
+.ledger-section{border-top:1px solid #E1E5E9!important}
+.expense-table-wrap{border:1px solid #DDE2E7!important}
+.expense-table th,.expense-table tfoot td{background:#F7F8F9!important;color:#596570!important}
+.expense-table tbody tr:hover{background:#F7F9FA!important}
+.expense-amount{color:#202833!important}
+.chart{border-bottom:1px solid #E1E5E9!important}
+.bar-value,.bar-label,.chart-y,.chart-months,.chart-legend{color:#707B87!important}
+.bar{background:#287FA8!important;box-shadow:none!important}
+.legend-income{background:#6FA83A!important}
+.legend-expense{background:#287FA8!important}
+.account-row{border-bottom:1px solid #EEF0F2!important}
+.account-icon{background:#EFF5E9!important;color:#5F922D!important}
+.expense-icon{background:#FFF2E8!important;color:#C87935!important}
+.other-icon{background:#EAF3F7!important;color:#287FA8!important}
+.tag{background:#EFF5E9!important;color:#527F2A!important;border:1px solid #DDE9D1!important}
+.tag.pending{background:#FFF5E9!important;color:#B66C23!important;border:1px solid #F1E0CB!important}
+.connection-left b{color:#202833!important}
+.connection-left small{color:#707B87!important}
+.connection-status{color:#B66C23!important}
+.toast{background:#26323D!important;border:1px solid #3C4B59!important;color:#FFFFFF!important}
+.footer{color:#87919C!important}
+.mobile-nav,.mobile-menu,.mobile-bottom-nav{background:#FFFFFF!important;border-color:#DDE2E7!important}
+.mobile-link{color:#66727E!important}
+.mobile-link.active{color:#287FA8!important;background:#EEF4F7!important}
+.app-frame-topbar{background:#FFFFFF!important;border-color:#DDE2E7!important;color:#202833!important}
+@media(max-width:760px){.sidebar{background:#FFFFFF!important}}
+
+/* FinanceFlow — branco minimalista */
+:root{
+  --bg:#FFFFFF!important;
+  --panel:#FFFFFF!important;
+  --panel2:#FFFFFF!important;
+  --line:#D9DEE4!important;
+  --text:#202833!important;
+  --muted:#737D87!important;
+  --green:#4F8F24!important;
+  --red:#D84B55!important;
+  --blue:#287FA8!important;
+  --amber:#C47A28!important;
+  color-scheme:light;
+}
+html,body{background:#FFFFFF!important;color:#202833!important}
+body{background:#FFFFFF!important}
+.app,.app-frame-shell{background:#FFFFFF!important}
+.sidebar,.mobile-menu,.mobile-nav,.mobile-bottom-nav,.app-frame-topbar{background:#FFFFFF!important;border-color:#D9DEE4!important;color:#202833!important;box-shadow:none!important}
+.metric,.panel,.connection-panel,.account-panel,.income-panel,.expense,.expense-table-wrap{background:#FFFFFF!important;border:1px solid #D9DEE4!important;box-shadow:none!important;color:#202833!important}
+.metric:after{opacity:.025!important}
+.side-brand,.side-user b,h1,h2,h3,.metric strong,.expense-info strong,.expense-side strong,.card-name,.ledger-section h2{color:#202833!important}
+.side-link{color:#596570!important}
+.side-link.active,.side-link:hover{background:#F5F6F7!important;color:#202833!important}
+.side-link.active{box-shadow:inset 3px 0 #287FA8!important}
+.pill,.month-control,.btn-quiet,.year-filter{background:#FFFFFF!important;border:1px solid #D9DEE4!important;color:#3D4853!important}
+.field input,.field select,.connection-controls input,input,select,textarea{background:#FFFFFF!important;border:1px solid #D9DEE4!important;color:#202833!important}
+.expense-table th,.expense-table tfoot td{background:#F7F8F9!important;color:#596570!important}
+.expense-table tbody tr:hover{background:#FAFBFC!important}
+.mobile-link.active{color:#287FA8!important;background:#F3F7F9!important}
+.toast{background:#26323D!important;color:#FFFFFF!important}
+@media(max-width:760px){.sidebar{background:#FFFFFF!important}}
+
+/* ===== FinanceFlow | Azul petróleo + turquesa + azul royal ===== */
+:root{
+ color-scheme:light;
+ --bg:#F4F7FA; --panel:#FFFFFF; --panel2:#F8FAFC;
+ --line:#E1E7EE; --text:#1D2938; --muted:#718096;
+ --green:#159B78; --red:#D95757; --blue:#3867E8; --amber:#D9902F;
+ --radius:16px; --accent:#3867E8; --cyan:#20B8A8;
+ --petrol:#123B50; --royal:#3867E8; --turquoise:#20B8A8;
+}
+html,body{background:#F4F7FA!important;color:#1D2938!important}
+body{color-scheme:light;background:linear-gradient(180deg,#F7F9FC 0%,#F1F5F9 100%)!important}
+body,button,input,select,textarea{font-family:inherit}
+main,.main,.main-content,.content,.page-content,.dashboard-content{color:#1D2938}
+.card,.panel,.stat-card,.metric-card,.chart-card,.section-card,.content-card,.modal,.dialog,
+.connection-panel,.expense,.expense-table-wrap,.app-frame-shell,.year-filter,.month-control{
+ background:#FFFFFF!important;color:#1D2938!important;border-color:#E1E7EE!important;
+ box-shadow:0 5px 18px rgba(18,59,80,.055)!important
+}
+.card *, .panel *, .stat-card *, .metric-card *, .chart-card *, .section-card *, .content-card *{color:inherit}
+h1,h2,h3,h4,h5,.section-title,.page-title{color:#1D2938!important}
+p,.muted,.subtitle,.hint,.description,.text-muted{color:#718096}
+.sidebar{background:linear-gradient(180deg,#123B50 0%,#0D3043 100%)!important;color:#F5FBFF!important;border-right:1px solid rgba(255,255,255,.08)!important}
+.sidebar *{color:inherit}
+.side-brand,.side-label,.side-apps{color:#B8D1DC!important}
+.side-mark,.logo{background:linear-gradient(135deg,#20B8A8,#3867E8)!important;color:#fff!important}
+.side-accent{color:#20B8A8!important}
+.side-link{color:#D6E5EC!important;border:1px solid transparent!important;border-radius:10px!important}
+.side-link:hover{background:rgba(32,184,168,.13)!important;color:#fff!important}
+.side-link.active{background:linear-gradient(90deg,rgba(32,184,168,.22),rgba(56,103,232,.20))!important;color:#fff!important;border-color:rgba(32,184,168,.3)!important}
+button,.btn,.primary-btn,.action-btn{transition:background .18s ease,border-color .18s ease,transform .18s ease}
+button.primary,.btn-primary,.primary-btn,.action-btn.primary,[type=submit]{background:#3867E8!important;color:#fff!important;border-color:#3867E8!important}
+button.primary:hover,.btn-primary:hover,.primary-btn:hover,[type=submit]:hover{background:#2854CF!important}
+button.secondary,.btn-secondary{background:#EAF0FF!important;color:#2854CF!important;border-color:#D5E0FF!important}
+input,select,textarea,.form-control{background:#fff!important;color:#1D2938!important;border:1px solid #D9E2EC!important;border-radius:10px}
+input:focus,select:focus,textarea:focus,.form-control:focus{outline:none!important;border-color:#20B8A8!important;box-shadow:0 0 0 3px rgba(32,184,168,.14)!important}
+::placeholder{color:#98A5B5!important}
+table{color:#1D2938!important;border-color:#E1E7EE!important}
+th,.expense-table th{background:#F1F5F9!important;color:#526174!important;border-color:#E1E7EE!important}
+td,.expense-table td{border-color:#E8EDF2!important;color:#263445!important}
+tbody tr:hover{background:#F7FAFC!important}
+.badge,.tag,.chip{border-radius:999px}
+.positive,.income,.text-success{color:#159B78!important}
+.negative,.expense-value,.text-danger{color:#D95757!important}
+.toast{background:#123B50!important;color:#fff!important;border:1px solid rgba(32,184,168,.3)!important}
+.app-frame-topbar{background:#F8FAFC!important;color:#526174!important;border-bottom:1px solid #E1E7EE!important}
+#appFrame{background:#fff!important}
+.mobile-menu{background:rgba(255,255,255,.97)!important;color:#526174!important;border-top:1px solid #E1E7EE!important;box-shadow:0 -5px 22px rgba(18,59,80,.09)!important;backdrop-filter:blur(14px)}
+.mobile-link{color:#718096!important;background:transparent!important;border-radius:12px!important}
+.mobile-link span,.mobile-link small,.mobile-link .label{color:inherit!important}
+.mobile-link.active{background:#EAF0FF!important;color:#2854CF!important}
+.mobile-link.active svg,.mobile-link.active i{color:#20B8A8!important}
+.mobile-link:active{transform:scale(.97)}
+@media(max-width:700px){
+ body{background:#F4F7FA!important}
+ .sidebar{display:none!important}
+ .mobile-menu{display:flex!important;position:fixed!important;z-index:999!important;left:0!important;right:0!important;bottom:0!important;padding:8px 5px calc(8px + env(safe-area-inset-bottom))!important;min-height:66px!important;justify-content:space-around!important;align-items:center!important}
+ .mobile-link{min-width:0!important;min-height:48px!important;flex:1 1 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;font-size:11px!important;font-weight:600!important;padding:5px 2px!important}
+ .mobile-link svg,.mobile-link i{font-size:19px!important;width:20px!important;height:20px!important}
+ .mobile-link.active{box-shadow:inset 0 0 0 1px rgba(56,103,232,.12)!important}
+ main,.main,.main-content,.content,.page-content,.dashboard-content{padding-bottom:90px!important}
+ .card,.panel,.stat-card,.metric-card,.chart-card,.section-card,.content-card{border-radius:14px!important}
+ input,select,textarea,button{font-size:16px}
+}
+@media(max-width:390px){.mobile-link{font-size:10px!important}.mobile-menu{padding-left:2px!important;padding-right:2px!important}}
+
+
+/* Ajuste de contraste: desktop um pouco mais escuro; celular em tema escuro */
+:root{
+ --bg:#E8EEF3; --panel:#F8FAFC; --panel2:#EEF3F7;
+ --line:#D3DDE6; --text:#172635; --muted:#637487;
+ --petrol:#0D2F42; --blue:#315ED5; --royal:#315ED5; --cyan:#18A99B;
+}
+body{background:#E8EEF3!important;color:#172635!important}
+.sidebar{background:linear-gradient(180deg,#0B293B 0%,#123B50 58%,#102F43 100%)!important}
+.card,.panel,.stat-card,.metric-card,.chart-card,.section-card,.content-card,
+[class*="card"],.connection-panel,.year-filter,.month-control,.expense-table-wrap{
+ border-color:#D3DDE6!important;
+}
+.card,.panel,.stat-card,.metric-card,.chart-card,.section-card,.content-card{
+ background:#F8FAFC!important;box-shadow:0 5px 18px rgba(13,47,66,.07)!important;
+}
+.app-frame-shell{background:#E8EEF3!important}
+.app-frame-topbar{background:#EAF0F5!important}
+.mobile-menu{background:#102F43!important;color:#E6EEF4!important;border-top:1px solid #24495D!important;box-shadow:0 -7px 24px rgba(3,18,29,.28)!important}
+.mobile-link{color:#B7C8D4!important}
+.mobile-link.active{background:#1B4960!important;color:#FFFFFF!important;box-shadow:inset 0 0 0 1px rgba(32,184,168,.24)!important}
+.mobile-link.active svg,.mobile-link.active i{color:#20B8A8!important}
+@media(max-width:700px){
+ :root{color-scheme:dark;--bg:#0B1722;--panel:#142536;--panel2:#1A3043;--line:#294256;--text:#EAF1F6;--muted:#9DB0C0}
+ html,body{background:#0B1722!important;color:#EAF1F6!important}
+ body{background:linear-gradient(180deg,#0B1722 0%,#102235 100%)!important}
+ main,.main,.main-content,.content,.page-content,.dashboard-content{background:transparent!important;color:#EAF1F6!important}
+ .card,.panel,.stat-card,.metric-card,.chart-card,.section-card,.content-card,
+ [class*="card"],.connection-panel,.year-filter,.month-control,.expense-table-wrap{
+  background:#142536!important;color:#EAF1F6!important;border:1px solid #294256!important;
+  box-shadow:0 7px 22px rgba(0,0,0,.20)!important;
+ }
+ h1,h2,h3,h4,h5,h6,.card-title,.section-title{color:#F1F6FA!important}
+ p,small,.muted,.subtitle,.description,.text-muted{color:#A9BBC9!important}
+ input,select,textarea,.form-control{background:#0F2030!important;color:#EAF1F6!important;border:1px solid #345166!important}
+ input:focus,select:focus,textarea:focus,.form-control:focus{border-color:#20B8A8!important;box-shadow:0 0 0 3px rgba(32,184,168,.16)!important}
+ ::placeholder{color:#8197A9!important}
+ table{background:#142536!important;color:#EAF1F6!important}
+ th,.expense-table th{background:#1B3448!important;color:#C8D7E1!important;border-color:#294256!important}
+ td,.expense-table td{background:transparent!important;color:#E2EBF1!important;border-color:#294256!important}
+ tbody tr:hover{background:#1B3448!important}
+ .mobile-menu{background:rgba(9,27,41,.97)!important;border-top:1px solid #29485B!important;box-shadow:0 -8px 26px rgba(0,0,0,.38)!important}
+ .mobile-link{color:#A9BBC9!important}
+ .mobile-link.active{background:#1B4960!important;color:#FFFFFF!important}
+ .mobile-link.active svg,.mobile-link.active i{color:#20B8A8!important}
+ .toast{background:#123B50!important;color:#fff!important}
+ .app-frame-shell,#appFrame{background:#0B1722!important;color:#EAF1F6!important}
+ .app-frame-topbar{background:#102638!important;color:#C8D7E1!important;border-color:#294256!important}
+ .positive,.income,.text-success{color:#43D6A8!important}
+ .negative,.expense-value,.text-danger{color:#FF7777!important}
+ button.secondary,.btn-secondary{background:#203A50!important;color:#DCE9F2!important;border-color:#345166!important}
+}
+
+
+/* Tema azul-turquesa dedicado a telas de celular */
+@media (max-width:700px){
+ :root{
+  color-scheme:dark;
+  --bg:#062D38; --panel:#0B3D49; --panel2:#104D58;
+  --line:#1D6870; --text:#E9FFFF; --muted:#A5D0D2;
+  --green:#35D0B3; --red:#FF777F; --blue:#22B8C5; --amber:#E8B45B;
+  --accent:#20B8A8; --cyan:#42D8CF; --petrol:#073744;
+  --royal:#168FA5; --turquoise:#20B8A8;
+ }
+ html,body{background:#062D38!important;color:#E9FFFF!important;color-scheme:dark}
+ body{background:linear-gradient(160deg,#062D38 0%,#084451 55%,#0A515B 100%)!important}
+ main,.main,.content,.app,.app-content,.page-content,.dashboard,.container,.wrapper{background:transparent!important;color:#E9FFFF!important}
+ header,.topbar,.header,.page-header{background:#073744!important;color:#E9FFFF!important;border-color:#1D6870!important}
+ .card,.stat-card,.metric-card,.panel,.section,.widget,.chart-card,.summary-card,
+ .expense,.expense-card,.form-card,.table-wrap,.expense-table-wrap,.connection-panel,
+ .month-control,.year-filter,.app-frame-shell{
+  background:#0B3D49!important;color:#E9FFFF!important;
+  border:1px solid #1D6870!important;box-shadow:0 5px 18px rgba(0,15,22,.22)!important;
+ }
+ .card:nth-child(even),.stat-card:nth-child(even),.metric-card:nth-child(even){background:#104D58!important}
+ h1,h2,h3,h4,h5,p,label,span,strong,small,td,th,.muted,.subtitle{color:inherit}
+ .muted,.subtitle,small,.secondary-text{color:#A5D0D2!important}
+ a{color:#55DDD0}
+ button,.btn,.primary-btn,.action-btn,.tab.active,.filter-btn.active{
+  background:#168FA5!important;color:#F1FFFF!important;border-color:#20B8A8!important;
+ }
+ input,select,textarea{background:#073744!important;color:#E9FFFF!important;border:1px solid #26747A!important}
+ input::placeholder,textarea::placeholder{color:#8DBABD!important}
+ input:focus,select:focus,textarea:focus{border-color:#42D8CF!important;box-shadow:0 0 0 3px rgba(32,184,168,.17)!important}
+ table{color:#E9FFFF!important;background:#0B3D49!important}
+ th{background:#104D58!important;color:#BDF8F2!important}
+ td{border-color:#1D6870!important}
+ tr:nth-child(even){background:rgba(32,184,168,.055)!important}
+ .mobile-menu{background:#073744!important;border-top:1px solid #1D6870!important;box-shadow:0 -5px 20px rgba(0,15,22,.28)!important}
+ .mobile-link{color:#A5D0D2!important;background:transparent!important}
+ .mobile-link.active{color:#FFFFFF!important;background:#126B76!important;border-radius:12px}
+ .mobile-link.active svg,.mobile-link.active i{color:#55E5D8!important}
+ .side-link.active,.nav-link.active{background:#126B76!important;color:#FFFFFF!important}
+ .badge,.tag,.pill{background:#12616B!important;color:#C9FFF8!important;border-color:#278A8C!important}
+ .positive,.income,.text-green{color:#49D9B8!important}
+ .negative,.expense-value,.text-red{color:#FF858A!important}
+ .toast{background:#0B3D49!important;color:#E9FFFF!important;border:1px solid #20B8A8!important}
+ .app-frame-topbar{background:#073744!important;color:#E9FFFF!important}
+ #appFrame{background:#0B3D49!important}
+}
+@media (max-width:390px){
+ .mobile-menu{padding-left:5px!important;padding-right:5px!important}
+ .mobile-link{font-size:10px!important;min-width:0!important}
+ .card,.stat-card,.metric-card,.panel{border-radius:13px!important}
+}
+
+
+
+/* Ajuste final: azul-petroleo no celular e cartoes na mesma paleta */
+@media (max-width:700px){
+ :root{
+  color-scheme:dark;
+  --bg:#071D2A; --panel:#123B50; --panel2:#174A60;
+  --line:#28566B; --text:#F0F7FA; --muted:#A9C0CC;
+  --blue:#3867E8; --accent:#20B8A8; --cyan:#20B8A8;
+  --petrol:#123B50; --royal:#3867E8; --turquoise:#20B8A8;
+ }
+ html,body{background:#071D2A!important;color:#F0F7FA!important;color-scheme:dark}
+ body{background:linear-gradient(155deg,#061824 0%,#0A2A3A 52%,#0D3447 100%)!important}
+ main,.main,.content,.app,.app-content,.page-content,.dashboard,.container,.wrapper{background:transparent!important;color:#F0F7FA!important}
+ header,.topbar,.header,.page-header{background:#0B2B3D!important;color:#F0F7FA!important;border-color:#28566B!important}
+ .card,.stat-card,.metric-card,.panel,.section,.widget,.chart-card,.summary-card,
+ .expense,.expense-card,.form-card,.table-wrap,.expense-table-wrap,.connection-panel,
+ .month-control,.year-filter,.app-frame-shell{
+  background:#123B50!important;color:#F0F7FA!important;
+  border:1px solid #28566B!important;box-shadow:0 6px 20px rgba(0,8,15,.30)!important;
+ }
+ .card:nth-child(even),.stat-card:nth-child(even),.metric-card:nth-child(even),
+ .card .card,.panel .panel,.stat-card .stat-card{background:#174A60!important}
+ h1,h2,h3,h4,h5,p,label,span,strong,small,td,th,.muted,.subtitle{color:inherit}
+ .muted,.subtitle,small,.secondary-text{color:#A9C0CC!important}
+ a{color:#45D6C7}
+ button,.btn,.primary-btn,.action-btn,.tab.active,.filter-btn.active{
+  background:#176A78!important;color:#F4FFFF!important;border-color:#20B8A8!important;
+ }
+ input,select,textarea{background:#0B2B3D!important;color:#F0F7FA!important;border:1px solid #28566B!important}
+ input::placeholder,textarea::placeholder{color:#8FAAB8!important}
+ input:focus,select:focus,textarea:focus{border-color:#20B8A8!important;box-shadow:0 0 0 3px rgba(32,184,168,.17)!important}
+ table{color:#F0F7FA!important;background:#123B50!important}
+ th{background:#174A60!important;color:#D6F5F2!important}
+ td{border-color:#28566B!important}
+ tr:nth-child(even){background:rgba(32,184,168,.045)!important}
+ .mobile-menu{background:#061824!important;border-top:1px solid #28566B!important;box-shadow:0 -6px 22px rgba(0,0,0,.38)!important}
+ .mobile-link{color:#A9C0CC!important;background:transparent!important}
+ .mobile-link.active{color:#FFFFFF!important;background:#176A78!important;border-radius:12px}
+ .mobile-link.active svg,.mobile-link.active i{color:#20B8A8!important}
+ .side-link.active,.nav-link.active{background:#176A78!important;color:#FFFFFF!important}
+ .badge,.tag,.pill{background:#174A60!important;color:#C9FFF8!important;border-color:#287184!important}
+ .positive,.income,.text-green{color:#49D9B8!important}
+ .negative,.expense-value,.text-red{color:#FF858A!important}
+ .toast{background:#123B50!important;color:#F0F7FA!important;border:1px solid #20B8A8!important}
+ .app-frame-topbar{background:#0B2B3D!important;color:#F0F7FA!important}
+ #appFrame{background:#123B50!important}
+}
+
+
+/* Ajuste mobile: cartões integrados ao fundo azul-petróleo */
+@media (max-width:700px){
+  .card,.stat-card,.metric-card,.panel,.section,.widget,.chart-card,.summary-card,
+  .section-card,.content-card,.income-panel,.expense-panel,.dashboard-card,
+  .kpi-card,.info-card,.form-card,.table-card{
+    background:#071D2A!important;
+    border:1px solid rgba(32,184,168,.18)!important;
+    box-shadow:none!important;
+  }
+  .card:nth-child(even),.stat-card:nth-child(even),.metric-card:nth-child(even),
+  .panel:nth-child(even),.chart-card:nth-child(even){background:#071D2A!important}
+}
+
+
+/* Tema monocromatico azul-petroleo para telas de celular */
+@media (max-width:700px){
+  :root{color-scheme:dark;--bg:#071D2A;--panel:#071D2A;--panel2:#071D2A;--line:#16485A;--text:#EAF5F7;--muted:#9BB8C2;--blue:#20B8A8;--accent:#20B8A8;--cyan:#20B8A8;}
+  html,body,.app,.main,.main-content,.content,.page-content,.dashboard-content,
+  .app-shell,.app-container,.workspace,main{background:#071D2A!important;color:#EAF5F7!important}
+  .cards,.metric,.panel,.card,.stat-card,.metric-card,.chart-card,.section-card,.content-card,
+  .connection-panel,.expense,.expense-table-wrap,.app-frame-shell,.year-filter,.month-control,
+  .chart-container,.table-wrap,.table-container,.summary-card,.kpi-card,.widget,
+  .modal,.dialog,.modal-content,.dropdown-menu,.popover,.planning-card,.goal-card{
+    background:#071D2A!important;background-image:none!important;color:#EAF5F7!important;
+    border-color:#16485A!important;box-shadow:none!important
+  }
+  .metric *, .panel *, .card *, .stat-card *, .metric-card *, .chart-card *,
+  .section-card *, .content-card *, .connection-panel *, .expense *,
+  .expense-table-wrap *{color:inherit}
+  h1,h2,h3,h4,h5,p,label,small,span,.muted,.subtitle{color:inherit}
+  input,select,textarea,button:not(.primary):not(.btn-primary){background:#071D2A!important;color:#EAF5F7!important;border-color:#16485A!important}
+  .mobile-menu{background:#071D2A!important;border-top:1px solid #16485A!important;box-shadow:0 -5px 18px #0005!important}
+  .mobile-link{color:#9BB8C2!important}
+  .mobile-link.active,.mobile-link[aria-current="page"]{background:#103B4B!important;color:#20B8A8!important}
+  .side-link.active,.tab.active,.nav-link.active{background:#103B4B!important;color:#20B8A8!important}
+  .btn-primary,.primary,.button-primary{background:#20B8A8!important;color:#062D38!important;border-color:#20B8A8!important}
+  table,thead,tbody,tr,th,td{background-color:#071D2A!important;color:#EAF5F7!important;border-color:#16485A!important}
+  .toast{background:#103B4B!important;color:#EAF5F7!important}
+}
+
+
+/* Revisao mobile: hierarquia visual, espacamento e contraste dos valores */
+@media (max-width:700px){
+ :root{--bg:#071D2A;--panel:#071D2A;--panel2:#071D2A;--line:#245064;--text:#F3FAFC;--muted:#A9C2CC;--green:#45E0B2;--red:#FF858F;--blue:#82B4FF;--amber:#FFD078;--cyan:#35D7C7;--accent:#20B8A8}
+ html,body{background:#071D2A!important;color:#F3FAFC!important}body{background:#071D2A!important}
+ main,.main,.main-content,.content,.page-content,.dashboard-content{padding:14px 12px 96px!important}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:0 0 14px!important}
+ .metric,.panel,.card,.stat-card,.metric-card,.chart-card,.section-card,.content-card,.summary-card,.kpi-card,.widget,.connection-panel,.expense,.expense-card,.form-card,.table-wrap,.expense-table-wrap,.year-filter,.month-control{background:#071D2A!important;background-image:none!important;color:#F3FAFC!important;border:1px solid #245064!important;border-radius:15px!important;box-shadow:0 4px 14px rgba(0,0,0,.14)!important}
+ .metric{padding:14px 12px!important;min-height:118px!important}.metric:after{opacity:.06!important}
+ .metric-head{color:#B8CDD5!important;font-size:11px!important;line-height:1.35!important;gap:6px}.metric-icon{background:#103747!important;color:#55E0D1!important;border:1px solid #245064!important;flex:0 0 28px}
+ .metric strong,.metric strong.green,.metric strong.red,.metric strong.blue,.metric strong.amber,strong.green,strong.red,strong.blue,strong.amber,.green,.red,.blue,.amber,#salaryMetric,#cardsMetric,#otherMetric{display:block!important;font-weight:800!important;letter-spacing:-.45px!important;line-height:1.2!important;text-shadow:0 1px 8px rgba(0,0,0,.18)!important}
+ .metric strong.green,.green,#salaryMetric{color:#45E0B2!important}.metric strong.red,.red,#cardsMetric{color:#FF858F!important}.metric strong.blue,.blue,#otherMetric{color:#82B4FF!important}.metric strong.amber,.amber{color:#FFD078!important}
+ .metric small{display:block!important;color:#A9C2CC!important;line-height:1.4!important;font-size:10px!important;margin-top:5px!important}
+ .panel{padding:15px 13px!important;margin-bottom:12px!important}.panel-head{align-items:flex-start!important;gap:8px!important;flex-wrap:wrap}
+ .panel-head h2,.panel-head h3,.panel h2,.panel h3,h1,h2,h3,h4,h5{color:#F3FAFC!important}.panel-head h2,.panel-head h3,.panel h2,.panel h3{font-size:16px!important}
+ p,label{color:#D5E4E9!important}small,.muted,.subtitle,.description,.secondary-text{color:#A9C2CC!important}.bar-value,.bar-label,.chart-label,.axis-label{color:#C6D8DF!important}
+ .mobile-menu{background:#061824!important;border-top:1px solid #245064!important;box-shadow:0 -5px 18px rgba(0,0,0,.35)!important}.mobile-link{color:#A9C2CC!important;border-radius:11px!important}.mobile-link.active{background:#10485A!important;color:#FFFFFF!important}.mobile-link.active svg,.mobile-link.active i{color:#45E0D1!important}
+ input,select,textarea,.form-control{background:#0B2A3A!important;color:#F3FAFC!important;border:1px solid #31586A!important;border-radius:10px!important}input::placeholder,textarea::placeholder{color:#8FAAB6!important}
+ button,.btn{border-radius:10px!important}.btn-primary,.primary,.button-primary,.primary-btn{background:#168F8B!important;color:#FFFFFF!important;border:1px solid #20B8A8!important}.btn-quiet,.btn-secondary,.secondary{background:#103747!important;color:#E7F5F7!important;border:1px solid #31586A!important}
+ table,thead,tbody,tr,th,td{background-color:#071D2A!important;color:#EAF5F7!important;border-color:#245064!important}th{color:#BDEBE8!important;background:#0B2A3A!important}td{color:#E4F0F3!important}
+ .positive,.income,.text-success{color:#45E0B2!important}.negative,.expense-value,.text-danger{color:#FF858F!important}
+}
+@media(max-width:390px){.cards{grid-template-columns:1fr!important;gap:9px!important}.metric{min-height:102px!important;padding:13px!important}.metric strong{font-size:23px!important}main,.main,.main-content,.content,.page-content,.dashboard-content{padding-left:10px!important;padding-right:10px!important}}
+
+
+/* Consulta anual de despesas por categoria */
+.category-report-select{margin:4px 0 14px;max-width:100%}
+.category-report-select select{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text)}
+.category-report-summary{padding:15px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(135deg,rgba(32,184,168,.12),rgba(130,180,255,.07));margin-bottom:16px}
+.category-report-total span,.category-report-stats span{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+.category-report-total strong{display:block;color:var(--green);font-size:clamp(25px,4vw,32px);font-weight:850;letter-spacing:-.7px;line-height:1.2;overflow-wrap:anywhere}
+.category-report-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.category-report-stats>div{padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(7,29,42,.45)}
+.category-report-stats strong{font-size:17px;color:var(--text);font-weight:800}
+.category-report-track{height:8px;background:rgba(150,180,190,.16);border-radius:20px;overflow:hidden;margin-top:14px}
+.category-report-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#20B8A8,#82B4FF);border-radius:20px;transition:width .25s ease}
+.category-report-table-title{font-size:13px;font-weight:750;color:var(--text);margin:0 0 9px}
+.category-report-table-wrap .table-wrap{overflow-x:auto}
+#categoryReportBody td{vertical-align:middle}
+#categoryReportBody .category-report-value{white-space:nowrap;font-weight:750;color:var(--red)}
+@media(max-width:700px){.category-report-summary{padding:13px}.category-report-stats{gap:8px}.category-report-stats>div{padding:9px}.category-report-total strong{font-size:26px}.category-report-table-wrap .table-wrap{margin-left:-2px;margin-right:-2px}}
+
+
+
+/* Tema azul-petroleo unificado em TODO o layout (desktop e celular) */
+:root{
+ color-scheme:dark;
+ --bg:#071D2A;--panel:#071D2A;--panel2:#071D2A;--line:#245064;
+ --text:#F3FAFC;--muted:#A9C2CC;--green:#45E0B2;--red:#FF858F;
+ --blue:#82B4FF;--amber:#FFD078;--cyan:#35D7C7;--accent:#20B8A8;
+}
+html,body{background:#071D2A!important;color:#F3FAFC!important;color-scheme:dark}
+body{background:#071D2A!important}
+.app,main,.main,.main-content,.content,.page-content,.dashboard,.dashboard-content,
+.app-content,.app-shell,.app-container,.workspace,.wrapper{background:transparent!important;color:#F3FAFC!important}
+.sidebar,.mobile-menu,.top,.topbar,.header,.page-header,.app-frame-topbar{
+ background:#071D2A!important;color:#F3FAFC!important;border-color:#245064!important
+}
+.metric,.panel,.card,.stat-card,.metric-card,.chart-card,.section-card,.content-card,
+.summary-card,.kpi-card,.widget,.connection-panel,.expense,.expense-card,.form-card,
+.table-card,.table-wrap,.expense-table-wrap,.month-control,.year-filter,.planning-card,
+.goal-card,.income-panel,.account-panel,.category-report-summary,
+.category-report-stats>div{
+ background:#071D2A!important;background-image:none!important;color:#F3FAFC!important;
+ border:1px solid #245064!important;box-shadow:0 4px 14px rgba(0,0,0,.14)!important
+}
+.metric *, .panel *, .card *, .stat-card *, .metric-card *, .chart-card *,
+.section-card *, .content-card *, .connection-panel *, .expense *{color:inherit}
+h1,h2,h3,h4,h5,p,label,span,strong,small,td,th,.muted,.subtitle{color:inherit}
+.muted,.subtitle,small,.secondary-text,.panel-head p,.note{color:#A9C2CC!important}
+input,select,textarea,.field input,.field select,.connection-controls input{
+ background:#0B2A3A!important;color:#F3FAFC!important;border:1px solid #31586A!important
+}
+input::placeholder,textarea::placeholder{color:#8FAAB6!important}
+input:focus,select:focus,textarea:focus{border-color:#20B8A8!important;box-shadow:0 0 0 3px rgba(32,184,168,.17)!important}
+button,.btn{border-radius:10px}
+.btn-primary,.primary,.button-primary,.primary-btn{
+ background:#168F8B!important;color:#FFFFFF!important;border:1px solid #20B8A8!important
+}
+.btn-quiet,.btn-secondary,.secondary,.pill{
+ background:#103747!important;color:#E7F5F7!important;border:1px solid #31586A!important
+}
+.side-link{color:#A9C2CC!important}
+.side-link.active,.side-link:hover,.mobile-link.active,.mobile-link[aria-current="page"]{
+ background:#103B4B!important;color:#20B8A8!important
+}
+.side-user,.side-bottom{border-color:#245064!important}
+.side-label{color:#9BB8C2!important}
+.mobile-link{color:#A9C2CC!important}
+.table-wrap,table,thead,tbody,tr,th,td{background-color:#071D2A!important;color:#EAF5F7!important;border-color:#245064!important}
+th{background:#0B2A3A!important;color:#BDEBE8!important}
+td{color:#E4F0F3!important}
+tr:nth-child(even){background:rgba(32,184,168,.035)!important}
+.expense-table-wrap,.expense-table{border-color:#245064!important}
+.category-report-summary{background:#071D2A!important;border-color:#245064!important}
+.category-report-stats>div{background:#071D2A!important;border-color:#245064!important}
+.category-report-total strong{color:#45E0B2!important}
+.category-report-track{background:#16485A!important}
+.category-report-track span{background:linear-gradient(90deg,#20B8A8,#82B4FF)!important}
+.mobile-menu{background:#071D2A!important;border-top:1px solid #245064!important}
+.toast{background:#103B4B!important;color:#F3FAFC!important;border:1px solid #20B8A8!important}
+.tag,.badge{background:#103B4B!important;color:#C9FFF8!important;border-color:#287184!important}
+.positive,.income,.text-success,.green{color:#45E0B2!important}
+.negative,.expense-value,.text-danger,.red{color:#FF858F!important}
+.blue{color:#82B4FF!important}.amber{color:#FFD078!important}
+
+
+/* Ajuste de encaixe e contraste do resumo anual por categoria */
+.category-report-summary{box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:12px!important;overflow:hidden;background:#071D2A!important;border:1px solid #31586A!important;color:#F3FAFC!important}
+.category-report-total,.category-report-stats,.category-report-stats>div{box-sizing:border-box;min-width:0;max-width:100%}
+.category-report-total span,.category-report-stats span{color:#C5D8DF!important;font-size:11px!important;line-height:1.35!important;overflow-wrap:anywhere}
+.category-report-total strong{display:block;max-width:100%;font-size:clamp(18px,3.4vw,25px)!important;line-height:1.18!important;letter-spacing:-.35px!important;color:#55E0B1!important;overflow-wrap:anywhere;word-break:normal}
+.category-report-stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;width:100%;margin-top:10px!important}
+.category-report-stats>div{padding:9px!important;border:1px solid #31586A!important;border-radius:9px!important;background:#0B2A3A!important;overflow:hidden}
+.category-report-stats strong{display:block;max-width:100%;font-size:15px!important;line-height:1.2!important;font-weight:800!important;color:#FFFFFF!important;overflow-wrap:anywhere}
+.category-report-track{margin-top:11px!important}
+@media(max-width:700px){
+ .category-report-summary{padding:11px!important;margin-bottom:12px!important}
+ .category-report-total strong{font-size:clamp(18px,5vw,23px)!important}
+ .category-report-stats{gap:7px!important}
+ .category-report-stats>div{padding:8px!important}
+ .category-report-stats span{font-size:10px!important;line-height:1.3!important}
+ .category-report-stats strong{font-size:14px!important}
+}
+@media(max-width:360px){.category-report-stats{grid-template-columns:minmax(0,1fr)!important}}
+
+
+
+/* Cores unificadas: PC usa exatamente a mesma paleta de textos e valores do celular */
+:root{
+ color-scheme:dark;
+ --bg:#071D2A;--panel:#071D2A;--panel2:#071D2A;--line:#245064;
+ --text:#F3FAFC;--muted:#A9C2CC;--green:#45E0B2;--red:#FF858F;
+ --blue:#82B4FF;--amber:#FFD078;--cyan:#35D7C7;--accent:#20B8A8;
+}
+html,body{color:#F3FAFC!important}
+.app,.app *{color:inherit}
+h1,h2,h3,h4,h5,.panel-head h2,.panel-head h3,.ledger-section h2{color:#F3FAFC!important}
+p,label,.metric-head,.metric-label,.card-label{color:#D5E4E9!important}
+small,.muted,.subtitle,.description,.secondary-text,.note,.panel-head p,.metric small{color:#A9C2CC!important}
+.metric strong,.metric strong.green,.metric strong.red,.metric strong.blue,.metric strong.amber,
+strong.green,strong.red,strong.blue,strong.amber,.green,.red,.blue,.amber,
+#salaryMetric,#cardsMetric,#otherMetric{
+ display:block;font-weight:800;letter-spacing:-.45px;line-height:1.2;
+ text-shadow:0 1px 8px rgba(0,0,0,.18)
+}
+.metric strong.green,.green,#salaryMetric,.positive,.income,.text-success{color:#45E0B2!important}
+.metric strong.red,.red,#cardsMetric,.negative,.expense-value,.text-danger{color:#FF858F!important}
+.metric strong.blue,.blue,#otherMetric{color:#82B4FF!important}
+.metric strong.amber,.amber{color:#FFD078!important}
+.metric-icon,.account-icon{color:#55E0D1!important}
+.bar-value,.bar-label,.chart-label,.axis-label,.chart-legend{color:#C6D8DF!important}
+th{color:#BDEBE8!important}
+td{color:#E4F0F3!important}
+.table-wrap th,.expense-table th{color:#BDEBE8!important}
+.category-report-total span,.category-report-stats span{color:#C5D8DF!important}
+.category-report-total strong{color:#45E0B2!important}
+.category-report-stats strong{color:#FFFFFF!important}
+
 </style>
 </head>
 <body>
+<div hidden aria-hidden="true"><span id="reportSalary"></span><span id="reportCards"></span><span id="reportOther"></span><span id="reportBalance"></span></div>
+
 <aside class="sidebar">
   <div class="side-brand"><span class="side-mark">✦</span><span>FINANCE<span class="side-accent">FLOW</span></span></div>
   <div class="side-label">MENU PRINCIPAL</div>
@@ -242,7 +1190,7 @@ body{background:radial-gradient(ellipse at 12% -12%,#12414a 0,transparent 36%),r
           <div class="field"><label>Tipo</label><select id="expenseType"><option value="card">Cartão de crédito</option><option value="other">Outra despesa</option></select></div>
           <div class="field" id="cardSelectWrap"><label>Cartão utilizado</label><select id="expenseCard"><option value="">Cadastre um cartão</option></select></div>
           <div class="field"><label>Data</label><input id="expenseDate" type="date"></div>
-          <div class="field"><label>Categoria</label><select id="expenseCategory"><option>Aluguel Casa</option><option>Faculdade Agronomia</option><option>Faculdade Engenharia de Sofware</option><option>Pensão</option><option>Saúde</option><option>Veiculo</option><option>Lazer</option><option>Outros</option></select></div>
+          <div class="field"><label>Categoria</label><select id="expenseCategory"><option>Alimentação</option><option>Mercado</option><option>Combustível</option><option>Moradia</option><option>Saúde</option><option>Transporte</option><option>Lazer</option><option>Outros</option></select></div>
         </div>
         <div class="form-actions"><button class="btn btn-primary" id="addExpense">＋ Registrar despesa</button></div>
       </section>
@@ -256,14 +1204,20 @@ body{background:radial-gradient(ellipse at 12% -12%,#12414a 0,transparent 36%),r
         <div class="progress-wrap"><div class="progress-meta"><span>Despesas nos cartões no ano</span><strong id="annualCardsTotal">R$ 0,00</strong></div><div class="progress"><span id="annualCardsBar" style="background:linear-gradient(90deg,#ff7185,#f5a16a)"></span></div></div>
         <p class="note">Os totais consideram somente os valores cadastrados no Supabase. Meses sem planejamento começam zerados.</p>
       </section>
-      <section class="panel">
-        <div class="panel-head"><div><h2>Relatório consolidado</h2><p>Todos os cartões aparecem somados aqui.</p></div></div>
-        <div class="table-wrap"><table><tbody>
-          <tr><td>Receitas consideradas</td><td class="right" id="reportSalary">R$ 0,00</td></tr>
-          <tr><td>Cartões (todos)</td><td class="right red" id="reportCards">R$ 0,00</td></tr>
-          <tr><td>Outras despesas</td><td class="right" id="reportOther">R$ 0,00</td></tr>
-          <tr><td><strong>Saldo do mês</strong></td><td class="right green" id="reportBalance"><strong>R$ 0,00</strong></td></tr>
-        </tbody></table></div>
+      <section class="panel category-report-panel" id="categoryReport">
+        <div class="panel-head"><div><h2>Consulta por categoria</h2><p>Selecione uma categoria para consultar o total das despesas no ano.</p></div></div>
+        <div class="field category-report-select"><label for="categoryReportSelect">Categoria da despesa</label><select id="categoryReportSelect"><option value="">Carregando categorias...</option></select></div>
+        <div class="category-report-summary">
+          <div class="category-report-total"><span>Total da categoria no ano</span><strong id="categoryReportTotal">R$ 0,00</strong></div>
+          <div class="category-report-stats">
+            <div><span>Lançamentos</span><strong id="categoryReportCount">0</strong></div>
+            <div><span>Participação nas despesas</span><strong id="categoryReportPercent">0,0%</strong></div>
+          </div>
+          <div class="category-report-track"><span id="categoryReportBar"></span></div>
+        </div>
+        <div class="category-report-table-wrap"><div class="category-report-table-title">Lançamentos da categoria</div>
+          <div class="table-wrap"><table><thead><tr><th>Descrição</th><th>Data</th><th class="right">Valor</th></tr></thead><tbody id="categoryReportBody"><tr><td colspan="3" class="empty">Selecione uma categoria.</td></tr></tbody></table></div>
+        </div>
       </section>
     </div>
   </div>
@@ -317,7 +1271,7 @@ function init(){
  document.getElementById('saveMonth').onclick=saveMonth;document.getElementById('addCardBtn').onclick=()=>showCardForm();
  document.getElementById('cancelCard').onclick=hideCardForm;document.getElementById('saveCard').onclick=saveCard;
  document.getElementById('expenseType').onchange=()=>document.getElementById('cardSelectWrap').classList.toggle('hidden',val('expenseType')==='other');
- document.getElementById('addExpense').onclick=addExpense;document.getElementById('exportBtn').onclick=exportData;document.getElementById('expenseCardFilter').addEventListener('change',renderExpenseTable);
+ document.getElementById('addExpense').onclick=addExpense;document.getElementById('exportBtn').onclick=exportData;document.getElementById('expenseCardFilter').addEventListener('change',renderExpenseTable);document.getElementById('categoryReportSelect').addEventListener('change',renderCategoryReport);
  document.getElementById('loginBtn').onclick=login;document.getElementById('signupBtn').onclick=signup;document.getElementById('logoutBtn').onclick=logout;document.getElementById('syncBtn').onclick=loadCloudData;
  render(); restoreSession();
 }
@@ -364,16 +1318,23 @@ async function loadCloudData(){
  if(!currentUser){toast('Entre na sua conta primeiro.');return;}
  if(syncPromise)return syncPromise;
  const userId=currentUser.id;
+ // Congela o ano desta consulta para impedir que uma sincronização iniciada
+ // em um ano sobrescreva a tela depois que o usuário selecionar outro ano.
+ const requestedYear=YEAR;
+ const requestedPurchaseYear=PURCHASE_YEAR;
  syncPromise=(async()=>{
   setBusy(true);setStatus('Sincronizando dados...');
   try{
    // A leitura não depende da RPC de inicialização. Se a função SQL não existir ou
    // estiver sem permissão, ela não deve bloquear a sincronização das três tabelas.
    const [monthsRes,cardsRes,expensesRes]=await Promise.all([
-    supabaseClient.from('finance_months').select('*').eq('user_id',userId).gte('competence',`${YEAR}-01-01`).lt('competence',`${YEAR+1}-01-01`).order('competence'),
+    supabaseClient.from('finance_months').select('*').eq('user_id',userId).gte('competence',`${requestedYear}-01-01`).lt('competence',`${requestedYear+1}-01-01`).order('competence'),
     supabaseClient.from('finance_cards').select('*').eq('user_id',userId).eq('active',true).order('created_at'),
-    supabaseClient.from('finance_expenses').select('*').eq('user_id',userId).gte('purchase_date',`${PURCHASE_YEAR}-01-01`).lt('purchase_date',`${PURCHASE_YEAR+1}-01-01`)
+    supabaseClient.from('finance_expenses').select('*').eq('user_id',userId).gte('purchase_date',`${requestedPurchaseYear}-01-01`).lt('purchase_date',`${requestedPurchaseYear+1}-01-01`)
    ]);
+   // Se o seletor mudou enquanto o Supabase respondia, descarta este resultado.
+   // A rotina changeYear aguardará a consulta terminar e fará uma nova para o ano atual.
+   if(YEAR!==requestedYear||PURCHASE_YEAR!==requestedPurchaseYear)return;
    const checks=[['planejamento mensal',monthsRes],['cartões',cardsRes],['despesas',expensesRes]];
    for(const [label,res] of checks){if(res.error)throw new Error('Falha ao consultar '+label+': '+res.error.message+' (código '+(res.error.code||'não informado')+').');}
    const months=Array.from({length:12},blankMonth);
@@ -388,7 +1349,7 @@ async function loadCloudData(){
     const match=purchaseDate.match(/^\d{4}-(\d{2})-\d{2}$/);
     const purchaseYear=match?Number(purchaseDate.slice(0,4)):0;
     const i=match?Number(match[1])-1:-1;
-    if(purchaseYear!==PURCHASE_YEAR||i<0||i>11)return;
+    if(purchaseYear!==requestedPurchaseYear||i<0||i>11)return;
     months[i].expenses.push({id:e.id,desc:e.description,value:Number(e.amount),type:e.expense_type,cardId:e.card_id,date:purchaseDate,category:e.category,purchaseId:e.purchase_id,installmentNumber:e.installment_number,installmentCount:e.installment_count});
    });
    state={cards,months};render();setStatus('Conectado e sincronizado',true);
@@ -423,7 +1384,12 @@ async function changeYear(){
  document.getElementById('chartYearTag').textContent=String(YEAR);
  document.getElementById('expenseDate').value=`${PURCHASE_YEAR}-01-01`;
  document.querySelector('.income-panel .panel-head p').textContent='Receitas e despesas do ano de '+YEAR;
- if(currentUser){await loadCloudData();}
+ if(currentUser){
+  // Aguarda qualquer leitura anterior terminar antes de consultar o novo ano.
+  // Isso evita que o resultado atrasado de 2026, por exemplo, apareça em 2027.
+  if(syncPromise)await syncPromise;
+  await loadCloudData();
+ }
  else{state={cards:state.cards,months:Array.from({length:12},blankMonth)};render();}
 }
 function changeMonth(d){currentMonth=Math.max(0,Math.min(11,currentMonth+d));document.getElementById('monthSelect').value=currentMonth;render()}
@@ -480,7 +1446,33 @@ function render(){
  const filter=document.getElementById('expenseCardFilter');const selected=filter.value||'all';
  filter.innerHTML='<option value="all">Todos os lançamentos</option><option value="other">Outras despesas</option>'+state.cards.map(c=>`<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
  filter.value=(selected==='all'||selected==='other'||state.cards.some(c=>c.id===selected))?selected:'all';
- renderExpenseTable();renderChart();renderAnnualTotals();renderIncomeChart();
+ renderExpenseTable();renderCategoryReport();renderChart();renderAnnualTotals();renderIncomeChart();
+}
+function renderCategoryReport(){
+ const select=document.getElementById('categoryReportSelect');
+ if(!select)return;
+ const previous=select.value;
+ const formCategory=document.getElementById('expenseCategory');
+ const categories=new Set();
+ if(formCategory){Array.from(formCategory.options).forEach(o=>{const v=(o.value||o.textContent||'').trim();if(v)categories.add(v);});}
+ const allItems=state.months.flatMap(m=>m.expenses||[]);
+ allItems.forEach(e=>{const c=String(e.category||'').trim();if(c)categories.add(c);});
+ const ordered=Array.from(categories).sort((a,b)=>a.localeCompare(b,'pt-BR'));
+ select.innerHTML=ordered.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+ if(!ordered.length){select.innerHTML='<option value="">Nenhuma categoria cadastrada</option>';document.getElementById('categoryReportTotal').textContent=money(0);document.getElementById('categoryReportCount').textContent='0';document.getElementById('categoryReportPercent').textContent='0,0%';document.getElementById('categoryReportBar').style.width='0%';document.getElementById('categoryReportBody').innerHTML='<tr><td colspan="3" class="empty">Não há categorias disponíveis.</td></tr>';return;}
+ select.value=ordered.includes(previous)?previous:ordered[0];
+ const chosen=select.value;
+ const items=allItems.filter(e=>String(e.category||'').trim()===chosen).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ const total=items.reduce((sum,e)=>sum+Math.max(0,Number(e.value)||0),0);
+ const allExpenses=allItems.reduce((sum,e)=>sum+Math.max(0,Number(e.value)||0),0);
+ const percent=allExpenses>0?(total/allExpenses*100):0;
+ document.getElementById('categoryReportTotal').textContent=money(total);
+ document.getElementById('categoryReportCount').textContent=String(items.length);
+ document.getElementById('categoryReportPercent').textContent=percent.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+ document.getElementById('categoryReportBar').style.width=Math.min(100,percent)+'%';
+ const body=document.getElementById('categoryReportBody');
+ if(!items.length){body.innerHTML='<tr><td colspan="3" class="empty">Nenhuma despesa registrada nesta categoria no ano selecionado.</td></tr>';return;}
+ body.innerHTML=items.map(e=>`<tr><td><strong>${escapeHtml(e.desc||'Sem descrição')}</strong></td><td>${formatDate(e.date)||'—'}</td><td class="right category-report-value">${money(e.value)}</td></tr>`).join('');
 }
 function renderExpenseTable(){
  const filter=document.getElementById('expenseCardFilter').value||'all';
